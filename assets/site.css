@@ -927,13 +927,15 @@ footer a:hover { color: var(--mist); }
 .linkish { background: none; border: 0; color: var(--muted); cursor: pointer; font-weight: 500; padding: 8px 0; }
 .linkish:hover { color: var(--ink); }
 .linkish:disabled { opacity: 0.35; cursor: default; }
-.score-card, .gap, .send-card {
+.score-card, .gap, .send-card, .check-before {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 22px;
   margin-bottom: 12px;
 }
+.check-before p { color: var(--muted); margin-bottom: 14px; }
+.check-before .cta-row { margin-bottom: 0; }
 .score-num { font-family: var(--sans); font-size: 3.4rem; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
 .score-num span { font-size: 1.2rem; color: var(--muted); }
 .score-row { display: flex; gap: 20px; align-items: center; }
@@ -949,7 +951,7 @@ footer a:hover { color: var(--mist); }
 .next-panel p { margin-bottom: 16px; }
 .next-panel .fine { margin-top: 14px; }
 .next-panel .fine a { color: var(--white); border-bottom-color: rgba(244, 248, 248, 0.4); }
-.send-card h2 { font-size: 1.45rem; margin-bottom: 6px; }
+.send-card h2, .check-before h2 { font-size: 1.45rem; margin-bottom: 6px; }
 .send-card .form-grid { margin-top: 14px; }
 #results { display: none; }
 #results.show { display: block; animation: step-in 500ms var(--ease); }
@@ -1300,7 +1302,7 @@ section#estimate { padding: var(--s7) 0; }
 #how { padding-top: var(--s8); padding-bottom: var(--s7); border-top: 1px solid var(--line); }
 .check-main .lede { margin-bottom: var(--s4); }
 #who { padding-top: var(--s8); padding-bottom: var(--s7); }
-#faq { padding-top: var(--s8); border-top: 1px solid var(--line); }
+#faq, #before { padding-top: var(--s8); border-top: 1px solid var(--line); }
 
 .fix-list {
   display: grid;
@@ -1662,7 +1664,7 @@ fieldset[aria-invalid="true"] .check-opt { border-color: var(--danger); }
 .visual-dialog img { border-color: var(--line-strong); max-width: 100%; height: auto; }
 @media (max-width: 780px) {
   #services, #monthly, section#estimate { padding-top: var(--s6); padding-bottom: var(--s6); }
-  #how, #who, #faq { padding-top: var(--s6); padding-bottom: var(--s6); }
+  #how, #who, #faq, #before { padding-top: var(--s6); padding-bottom: var(--s6); }
   .service-list > li { padding: 26px 0 28px; }
   .brand-name { font-size: 0.98rem; }
   .header-bar { gap: 10px; }
