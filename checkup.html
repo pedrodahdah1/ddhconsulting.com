@@ -167,6 +167,7 @@
           <div class="field hp" aria-hidden="true"><label for="capHoney">Website</label><input id="capHoney" tabindex="-1" autocomplete="off"></div>
         </div>
         <p class="field-error" id="capError" hidden></p><div class="form-actions"><button class="btn btn-primary" id="capSend" type="button">Send my results</button></div>
+        <p class="field-error submit-error" id="capSubmitError" role="alert" tabindex="-1" hidden></p>
         <p class="form-note">Answers go to DDH Consulting through Formsubmit.co. Please do not include patient information. <a href="/privacy.html">Privacy</a>.</p>
       </div>
       <div id="capDone" style="display:none">
@@ -390,6 +391,11 @@ document.getElementById("retake").addEventListener("click", function () {
   document.getElementById("quiz").style.display = "block";
   document.getElementById("capForm").style.display = "block";
   document.getElementById("capDone").style.display = "none";
+  var capSubmitError = document.getElementById("capSubmitError");
+  if (capSubmitError) {
+    capSubmitError.hidden = true;
+    capSubmitError.textContent = "";
+  }
   const btn = document.getElementById("capSend");
   btn.textContent = "Send my results";
   btn.disabled = false;
@@ -407,6 +413,9 @@ document.getElementById("capSend").addEventListener("click", function () {
   const org = document.getElementById("capOrg").value.trim();
   const email = document.getElementById("capEmail").value.trim();
   var capError = document.getElementById("capError");
+  var submitError = document.getElementById("capSubmitError");
+  submitError.hidden = true;
+  submitError.textContent = "";
   function markCap(id, bad) {
     var el = document.getElementById(id);
     if (bad) el.setAttribute("aria-invalid", "true");
@@ -424,8 +433,21 @@ document.getElementById("capSend").addEventListener("click", function () {
   capError.hidden = true;
   if (document.getElementById("capHoney").value) return;
   const btn = document.getElementById("capSend");
+  if (btn.disabled) return;
+  var sendLabel = btn.textContent;
   btn.textContent = "Sending...";
   btn.disabled = true;
+  function showDeliveryError() {
+    submitError.textContent = "";
+    submitError.appendChild(document.createTextNode("That didn't go through. Please try again, or email us at "));
+    var link = document.createElement("a");
+    link.href = "mailto:contact@ddhbiconsulting.com";
+    link.textContent = "contact@ddhbiconsulting.com";
+    submitError.appendChild(link);
+    submitError.appendChild(document.createTextNode("."));
+    submitError.hidden = false;
+    submitError.focus();
+  }
   const answerLines = QUESTIONS.map(function (q, i) { return (i + 1) + ". " + (answers[i] === "yes" ? "Yes" : "No") + ": " + q.q; }).join("\n");
   const gapText = result.gaps.length ? result.gaps.map(function (g) { return "- " + g; }).join("\n") : "- None flagged";
   const firstName = name.split(" ")[0];
@@ -448,17 +470,24 @@ document.getElementById("capSend").addEventListener("click", function () {
     "Request one at https://ddhbiconsulting.com/apply.html. We email you the same day.\n\n" +
     "DDH Consulting\nhttps://ddhbiconsulting.com");
   fetch("https://formsubmit.co/ajax/contact@ddhbiconsulting.com", { method: "POST", body: fd })
-    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error("status");
+      return r.json();
+    })
+    .then(function (data) {
+      var success = data && data.success;
+      if (success === true || String(success) === "true") return;
+      throw new Error("rejected");
+    })
     .then(function () {
       if (typeof gtag === "function") gtag("event", "generate_lead", { form: "health_check", score: result.score });
       document.getElementById("capForm").style.display = "none";
       document.getElementById("capDone").style.display = "block";
-    })
-    .catch(function () {
-      const body = encodeURIComponent("Name: " + name + "\nOrganization: " + org + "\nScore: " + result.score + "/10\n\nGaps:\n" + gapText);
-      window.location.href = "mailto:contact@ddhbiconsulting.com?subject=" + encodeURIComponent("Health Check: " + org) + "&body=" + body;
-      btn.textContent = "Send my results";
+    }, function () {
+      btn.textContent = sendLabel;
       btn.disabled = false;
+      showDeliveryError();
+      if (typeof gtag === "function") gtag("event", "form_error", { form: "health_check" });
     });
 });
 
