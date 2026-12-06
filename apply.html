@@ -143,6 +143,7 @@
       </fieldset>
     </fieldset>
     <div class="form-actions"><button class="btn btn-primary" type="submit">Request my free review</button></div>
+    <p class="field-error submit-error" id="applySubmitError" role="alert" tabindex="-1" hidden></p>
     <p class="form-note">Please do not include patient information. <a href="/privacy.html">Privacy</a>. Or email <a href="mailto:contact@ddhbiconsulting.com">contact@ddhbiconsulting.com</a>.</p>
   </form>
   <div class="form-success" id="applyDone" role="status">
@@ -260,6 +261,11 @@
     if (honey && honey.value) return;
     var systems = Array.prototype.map.call(document.querySelectorAll('input[name="systems"]:checked'), function (el) { return el.value; });
     var btn = e.target.querySelector("button");
+    if (btn.disabled) return;
+    var sendLabel = btn.textContent;
+    var submitError = document.getElementById("applySubmitError");
+    submitError.hidden = true;
+    submitError.textContent = "";
     btn.textContent = "Sending...";
     btn.disabled = true;
     function showResult() {
@@ -270,6 +276,17 @@
       done.style.display = "block";
       var heading = done.querySelector("h3");
       if (heading) heading.focus();
+    }
+    function showDeliveryError() {
+      submitError.textContent = "";
+      submitError.appendChild(document.createTextNode("That didn't go through. Please try again, or email us at "));
+      var link = document.createElement("a");
+      link.href = "mailto:contact@ddhbiconsulting.com";
+      link.textContent = "contact@ddhbiconsulting.com";
+      submitError.appendChild(link);
+      submitError.appendChild(document.createTextNode("."));
+      submitError.hidden = false;
+      submitError.focus();
     }
     var fd = new FormData();
     fd.append("Name", name);
@@ -285,24 +302,23 @@
     fd.append("_captcha", "false");
     fd.append("_honey", honey ? honey.value : "");
     fetch("https://formsubmit.co/ajax/contact@ddhbiconsulting.com", { method: "POST", body: fd })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error("status");
+        return r.json();
+      })
+      .then(function (data) {
+        var success = data && data.success;
+        if (success === true || String(success) === "true") return;
+        throw new Error("rejected");
+      })
       .then(function () {
         if (typeof gtag === "function") gtag("event", "generate_lead", { form: "reporting_review" });
         showResult();
-      })
-      .catch(function () {
-        showResult();
-        var body = encodeURIComponent(
-          "Name: " + name +
-          "\nEmail: " + email +
-          "\nOrganization: " + organization +
-          "\nWhat to fix first: " + fix +
-          "\nRole: " + (role || "Not specified") +
-          "\nOrganization type: " + (orgType || "Not specified") +
-          "\nLocations or providers: " + (scale || "Not specified") +
-          "\nSystems: " + (systems.join(", ") || "Not specified")
-        );
-        window.location.href = "mailto:contact@ddhbiconsulting.com?subject=" + encodeURIComponent("Reporting Review request") + "&body=" + body;
+      }, function () {
+        btn.textContent = sendLabel;
+        btn.disabled = false;
+        showDeliveryError();
+        if (typeof gtag === "function") gtag("event", "form_error", { form: "reporting_review" });
       });
   });
 })();

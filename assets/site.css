@@ -1583,6 +1583,8 @@ footer :focus-visible,
 fieldset[aria-invalid="true"] .check-opt { border-color: var(--danger); }
 .field-error { color: var(--danger); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
 .field-error[hidden] { display: none; }
+.submit-error { margin-top: 10px; }
+.submit-error a { border-bottom: 1px solid currentColor; }
 .form-stack .form-grid { grid-template-columns: 1fr; }
 .field textarea.short { min-height: 76px; }
 .optional-block {
