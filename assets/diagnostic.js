@@ -10,17 +10,37 @@
   if (reduced()) root.classList.add("dx-reduce");
 
   var reveals = document.querySelectorAll(".page-diagnostic .dx-reveal");
-  if (!reduced() && "IntersectionObserver" in window) {
+
+  function show(el) {
+    el.classList.add("is-in");
+  }
+
+  function inView(el) {
+    var rect = el.getBoundingClientRect();
+    var viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+    return rect.bottom > 0 && rect.top < viewH * 0.92;
+  }
+
+  if (reduced() || !("IntersectionObserver" in window)) {
+    reveals.forEach(show);
+  } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
+        show(entry.target);
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
+    }, { threshold: 0.01, rootMargin: "0px 0px 12% 0px" });
+    reveals.forEach(function (el) {
+      if (inView(el)) show(el);
+      else io.observe(el);
+    });
+    window.setTimeout(function () {
+      reveals.forEach(function (el) {
+        if (!el.classList.contains("is-in")) show(el);
+      });
+      io.disconnect();
+    }, 1600);
   }
 
   var layers = document.querySelectorAll("[data-parallax]");

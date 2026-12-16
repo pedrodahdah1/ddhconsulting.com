@@ -31,9 +31,10 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/rebuild.css">
 <link rel="stylesheet" href="assets/diagnostic.css">
-<link rel="preload" as="image" href="assets/img/rate-check/hero-1x.webp" type="image/webp" imagesrcset="assets/img/rate-check/hero-1x.webp 1600w, assets/img/rate-check/hero-2x.webp 3200w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/img/rate-check/hero-2x.webp" type="image/webp" media="(min-width: 900px)">
+<link rel="preload" as="image" href="assets/img/rate-check/hero-1x.webp" type="image/webp" media="(max-width: 899px)">
 <!-- Photos, Pexels License, https://www.pexels.com/license/
-     Exam room: Viktorya Sergeeva, https://www.pexels.com/photo/a-hospital-bed-near-the-window-14267571/
+     Consult room: Ivan Babydov, https://www.pexels.com/photo/special-medical-bed-desk-and-chairs-in-medical-cabinet-7789616/
      Blank notebook: Messala Ciulla, https://www.pexels.com/photo/notebook-with-blank-pages-942872/
      Palm shadow: Tiarra Sorte, https://www.pexels.com/photo/palm-tree-shadow-on-minimalist-white-wall-30137579/
 -->
@@ -155,8 +156,10 @@
   <div class="dx-hero-media">
     <div class="dx-parallax" data-parallax>
       <picture>
-        <source type="image/webp" srcset="assets/img/rate-check/hero-1x.webp 1600w, assets/img/rate-check/hero-2x.webp 3200w" sizes="100vw">
-        <img class="dx-kenburns dx-grade" src="assets/img/rate-check/hero-1x.jpg" srcset="assets/img/rate-check/hero-1x.jpg 1600w, assets/img/rate-check/hero-2x.jpg 3200w" sizes="100vw" width="1600" height="2133" alt="Empty exam room with a treatment table, wood floor, and daylight through a window.">
+        <source type="image/webp" media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.webp">
+        <source type="image/webp" srcset="assets/img/rate-check/hero-1x.webp">
+        <source media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.jpg">
+        <img class="dx-kenburns dx-grade" src="assets/img/rate-check/hero-1x.jpg" width="2128" height="1560" alt="Consult room with a wood desk, two chairs, and daylight through white blinds.">
       </picture>
     </div>
     <div class="dx-hero-shade"></div>

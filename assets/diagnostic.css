@@ -21,7 +21,7 @@
 
 .page-diagnostic .dx-parallax {
   position: absolute;
-  inset: -14%;
+  inset: -10%;
 }
 
 .page-diagnostic .dx-parallax img,
@@ -32,7 +32,7 @@
 }
 
 .page-diagnostic .dx-kenburns {
-  object-position: 72% 40%;
+  object-position: 64% 46%;
 }
 
 body.page-diagnostic {
@@ -50,11 +50,11 @@ body.page-diagnostic {
 
 @keyframes dx-kenburns {
   from { transform: scale(1.02); }
-  to { transform: scale(1.1); }
+  to { transform: scale(1.06); }
 }
 
 .page-diagnostic .dx-hero-shade {
-  background: linear-gradient(90deg, rgba(243, 246, 246, 0.97) 0%, rgba(243, 246, 246, 0.92) 26%, rgba(243, 246, 246, 0.42) 46%, rgba(243, 246, 246, 0.08) 70%, rgba(243, 246, 246, 0) 100%);
+  background: linear-gradient(90deg, rgba(243, 246, 246, 0.98) 0%, rgba(243, 246, 246, 0.96) 34%, rgba(243, 246, 246, 0.9) 50%, rgba(243, 246, 246, 0.4) 66%, rgba(243, 246, 246, 0.08) 84%, rgba(243, 246, 246, 0) 100%);
   pointer-events: none;
 }
 
@@ -377,6 +377,14 @@ body.page-diagnostic {
 .js .page-diagnostic .dx-reveal {
   opacity: 0;
   transform: translateY(18px);
+  animation: dx-reveal-fallback 1ms linear 1.6s forwards;
+}
+
+@keyframes dx-reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .js .page-diagnostic .dx-reveal.is-in {
@@ -461,7 +469,7 @@ body.page-diagnostic {
   }
 
   .page-diagnostic .dx-kenburns {
-    object-position: 68% 12%;
+    object-position: 70% 42%;
   }
 
   .page-diagnostic .dx-hero h1 {
