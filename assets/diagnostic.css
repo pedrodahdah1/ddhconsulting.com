@@ -2,7 +2,72 @@
    Scoped to body.page-diagnostic so other pages are unchanged. */
 
 .page-diagnostic .dx-hero {
-  padding: 88px 0 96px;
+  position: relative;
+  min-height: 640px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.page-diagnostic .dx-hero-media,
+.page-diagnostic .dx-hero-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.page-diagnostic .dx-hero-media {
+  overflow: hidden;
+}
+
+.page-diagnostic .dx-parallax {
+  position: absolute;
+  inset: -14%;
+}
+
+.page-diagnostic .dx-parallax img,
+.page-diagnostic .dx-kenburns {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-diagnostic .dx-kenburns {
+  object-position: 72% 40%;
+}
+
+body.page-diagnostic {
+  overflow-x: clip;
+}
+
+.page-diagnostic .dx-grade {
+  filter: saturate(0.86) contrast(1.04) sepia(0.08);
+}
+
+.js .page-diagnostic .dx-kenburns {
+  transform: scale(1.04);
+  animation: dx-kenburns 22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dx-kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
+}
+
+.page-diagnostic .dx-hero-shade {
+  background: linear-gradient(90deg, rgba(243, 246, 246, 0.97) 0%, rgba(243, 246, 246, 0.92) 26%, rgba(243, 246, 246, 0.42) 46%, rgba(243, 246, 246, 0.08) 70%, rgba(243, 246, 246, 0) 100%);
+  pointer-events: none;
+}
+
+.page-diagnostic .dx-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 96px 0 108px;
+}
+
+.page-diagnostic .dx-parallax picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .page-diagnostic .dx-hero h1 {
@@ -144,13 +209,15 @@
   content: "";
   position: absolute;
   inset: 18px;
-  border: 1px solid rgba(244, 248, 248, 0.28);
+  border: 1px solid rgba(244, 248, 248, 0.35);
   border-radius: 4px;
   pointer-events: none;
+  z-index: 2;
 }
 
 .page-diagnostic .dx-video p {
   position: relative;
+  z-index: 2;
   margin: 0;
   font-family: var(--serif);
   font-size: clamp(1.45rem, 2.4vw, 2rem);
@@ -228,9 +295,136 @@
   }
 }
 
+@media (min-width: 980px) {
+  .page-diagnostic .dx-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.82fr);
+    gap: 56px;
+    align-items: center;
+    margin-top: 48px;
+  }
+
+  .page-diagnostic .dx-work .dx-steps {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+    gap: 8px;
+  }
+
+  .page-diagnostic .dx-work .dx-steps h3 {
+    min-height: 0;
+  }
+}
+
+.page-diagnostic .dx-report {
+  margin: 28px 0 0;
+}
+
+.page-diagnostic .dx-report img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.page-diagnostic .dx-video {
+  overflow: hidden;
+  background: var(--deep);
+}
+
+.page-diagnostic .dx-video .dx-parallax {
+  inset: -16%;
+}
+
+.page-diagnostic .dx-video .dx-parallax img {
+  object-position: 70% 35%;
+}
+
+.page-diagnostic .dx-video-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 44, 48, 0.45), rgba(12, 44, 48, 0.72));
+  pointer-events: none;
+}
+
+.page-diagnostic .dx-video p {
+  z-index: 1;
+}
+
+.page-diagnostic .dx-close {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-diagnostic .dx-close-photo {
+  inset: -12%;
+  opacity: 0.55;
+}
+
+.page-diagnostic .dx-close-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(229, 238, 238, 0.92) 0%, rgba(229, 238, 238, 0.84) 42%, rgba(229, 238, 238, 0.7) 100%);
+  pointer-events: none;
+}
+
+.page-diagnostic .dx-request {
+  position: relative;
+  z-index: 1;
+}
+
+.js .page-diagnostic .dx-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js .page-diagnostic .dx-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--dx-delay, 0ms);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .page-diagnostic .btn-primary,
+  .page-diagnostic .dx-form-card,
+  .page-diagnostic .dx-report img {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease, border-color 200ms ease, box-shadow 220ms ease;
+  }
+
+  .page-diagnostic .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .page-diagnostic .dx-form-card:hover,
+  .js .page-diagnostic .dx-form-card.is-in:hover {
+    transform: translateY(-4px);
+  }
+
+  .page-diagnostic .dx-report:hover img,
+  .js .page-diagnostic .dx-report.is-in:hover img {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .page-diagnostic .dx-reveal,
+  .js .page-diagnostic .dx-kenburns {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @media (min-width: 900px) {
   .page-diagnostic .dx-hero {
-    padding: 112px 0 128px;
+    min-height: 720px;
+  }
+
+  .page-diagnostic .dx-hero-copy {
+    padding: 128px 0 140px;
   }
 
   .page-diagnostic .dx-request {
@@ -255,7 +449,19 @@
 
 @media (max-width: 700px) {
   .page-diagnostic .dx-hero {
-    padding: 48px 0 56px;
+    min-height: 0;
+  }
+
+  .page-diagnostic .dx-hero-shade {
+    background: linear-gradient(180deg, rgba(243, 246, 246, 0.97) 0%, rgba(243, 246, 246, 0.92) 42%, rgba(243, 246, 246, 0.55) 68%, rgba(243, 246, 246, 0.15) 100%);
+  }
+
+  .page-diagnostic .dx-hero-copy {
+    padding: 48px 0 120px;
+  }
+
+  .page-diagnostic .dx-kenburns {
+    object-position: 68% 12%;
   }
 
   .page-diagnostic .dx-hero h1 {
