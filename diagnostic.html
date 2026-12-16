@@ -27,6 +27,7 @@
 <meta name="theme-color" content="#0C2C30">
 <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/rebuild.css">
@@ -34,8 +35,9 @@
 <link rel="preload" as="image" href="assets/img/rate-check/hero-2x.webp" type="image/webp" media="(min-width: 900px)">
 <link rel="preload" as="image" href="assets/img/rate-check/hero-1x.webp" type="image/webp" media="(max-width: 899px)">
 <!-- Photos, Pexels License, https://www.pexels.com/license/
-     Consult room: Ivan Babydov, https://www.pexels.com/photo/special-medical-bed-desk-and-chairs-in-medical-cabinet-7789616/
-     Blank notebook: Messala Ciulla, https://www.pexels.com/photo/notebook-with-blank-pages-942872/
+     Waiting room: Los Muertos Crew, https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/
+     Original file 5707 by 3805. The frame on the page is the seating, 1706 by 930, so the door signs, the magazines, and the exam table stay out.
+     Laptop: Burst, https://www.pexels.com/photo/374720/
      Palm shadow: Tiarra Sorte, https://www.pexels.com/photo/palm-tree-shadow-on-minimalist-white-wall-30137579/
 -->
 <!-- Draft page: the site analytics snippet is omitted so a preview does not record page views. -->
@@ -151,64 +153,69 @@
 <main id="main">
 
 <section class="hero dx-hero" id="top">
-  <div class="dx-hero-media">
-    <div class="dx-parallax" data-parallax>
-      <picture>
-        <source type="image/webp" media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.webp">
-        <source type="image/webp" srcset="assets/img/rate-check/hero-1x.webp">
-        <source media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.jpg">
-        <img class="dx-kenburns dx-grade" src="assets/img/rate-check/hero-1x.jpg" width="2128" height="1560" alt="Consult room with a wood desk, two chairs, and daylight through white blinds.">
-      </picture>
+  <div class="dx-hero-split">
+    <div class="dx-hero-copy dx-reveal">
+      <p class="eyebrow">Miami and South Florida</p>
+      <h1><span class="dx-line">We'll put your</span><span class="dx-line">rates next to</span><span class="dx-line"><em>nearby practices</em>.</span></h1>
+      <p class="lede">We'll run a free contract-rate check from your NPI and the in-network rates that payers publish under the federal Transparency in Coverage rule. You get one page on common codes, and you keep it.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#request">Request your free contract-rate check</a>
+      </div>
+      <p class="fine">For independent practices, as part of reconciliation and accounts receivable.</p>
     </div>
-    <div class="dx-hero-shade"></div>
-  </div>
-  <div class="wrap dx-hero-copy dx-reveal">
-    <p class="eyebrow">Miami and South Florida</p>
-    <h1><span class="dx-line">We'll put your rates next to</span><span class="dx-line">nearby practices.</span></h1>
-    <p class="lede">We'll run a free contract-rate check from your NPI and the in-network rates that payers publish under the federal Transparency in Coverage rule. You get one page on common codes, and you keep it.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#request">Request your free contract-rate check</a>
+    <div class="dx-hero-media">
+      <div class="dx-parallax" data-parallax>
+        <picture>
+          <source type="image/webp" media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.webp">
+          <source type="image/webp" srcset="assets/img/rate-check/hero-1x.webp">
+          <source media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.jpg">
+          <img class="dx-kenburns" src="assets/img/rate-check/hero-1x.jpg" width="853" height="465" alt="Bright waiting room with wood chairs and a low table.">
+        </picture>
+      </div>
     </div>
-    <p class="fine">For independent practices, as part of reconciliation and accounts receivable.</p>
   </div>
 </section>
 
-<section class="section dx-band" id="steps">
-  <div class="wrap">
-    <h2 class="dx-settle">From your NPI to one page.</h2>
-    <p class="lede">No patient data, and no login to your systems.</p>
-    <div class="dx-work">
-    <ol class="dx-steps">
-      <li class="dx-reveal" style="--dx-delay: 0ms">
-        <p class="dx-kicker">One</p>
-        <h3 class="dx-settle">You send your NPI</h3>
-        <p>We need your name, the practice, the NPI, and an email.</p>
-      </li>
-      <li class="dx-reveal" style="--dx-delay: 100ms">
-        <p class="dx-kicker">Two</p>
-        <h3 class="dx-settle">We'll compare the published rates</h3>
-        <p>We'll set your in-network rates next to nearby practices on common codes.</p>
-      </li>
-      <li class="dx-reveal" style="--dx-delay: 200ms">
-        <p class="dx-kicker">Three</p>
-        <h3 class="dx-settle">You keep the page</h3>
-        <p>We'll send it to you, and it stays with you.</p>
-      </li>
-    </ol>
-    <figure class="dx-report dx-reveal" style="--dx-delay: 120ms">
-      <picture>
-        <source type="image/webp" srcset="assets/img/rate-check/desk-1x.webp 1200w, assets/img/rate-check/desk-2x.webp 2400w" sizes="(min-width: 980px) 38vw, 92vw">
-        <img class="dx-grade dx-unmask" src="assets/img/rate-check/desk-1x.jpg" srcset="assets/img/rate-check/desk-1x.jpg 1200w, assets/img/rate-check/desk-2x.jpg 2400w" sizes="(min-width: 980px) 38vw, 92vw" width="1200" height="795" alt="Open blank notebook on a wood desk." loading="lazy" decoding="async">
-      </picture>
-    </figure>
+<section class="section" id="steps">
+  <div class="wrap dx-steps-layout">
+    <div class="dx-steps-intro">
+      <h2 class="dx-settle">From your NPI to one page.</h2>
+      <p class="lede">No patient data, and no login to your systems.</p>
+    </div>
+    <div>
+      <ol class="dx-steps">
+        <li class="dx-reveal" style="--dx-delay: 0ms">
+          <p class="dx-num">01</p>
+          <h3 class="dx-settle">You send your NPI</h3>
+          <p>We need your name, the practice, the NPI, and an email.</p>
+        </li>
+        <li class="dx-reveal" style="--dx-delay: 100ms">
+          <p class="dx-num">02</p>
+          <h3 class="dx-settle">We'll compare the published rates</h3>
+          <p>We'll set your in-network rates next to nearby practices on common codes.</p>
+        </li>
+        <li class="dx-reveal" style="--dx-delay: 200ms">
+          <p class="dx-num">03</p>
+          <h3 class="dx-settle">You keep the page</h3>
+          <p>We'll send it to you, and it stays with you.</p>
+        </li>
+      </ol>
+      <figure class="dx-report dx-reveal" style="--dx-delay: 120ms">
+        <picture>
+          <source type="image/webp" srcset="assets/img/rate-check/report-1x.webp 1089w, assets/img/rate-check/report-2x.webp 2178w" sizes="(min-width: 980px) 42vw, 92vw">
+          <img class="dx-unmask" src="assets/img/rate-check/report-1x.jpg" srcset="assets/img/rate-check/report-1x.jpg 1089w, assets/img/rate-check/report-2x.jpg 2178w" sizes="(min-width: 980px) 42vw, 92vw" width="1089" height="850" alt="Laptop open on a desk, with the screen out of focus." loading="lazy" decoding="async">
+        </picture>
+      </figure>
     </div>
   </div>
 </section>
 
 <section class="section dx-reveal" id="further">
-  <div class="wrap">
-    <h2 class="dx-settle">Only if you want to go further.</h2>
-    <p class="lede">The free contract-rate check comes first. Contract renegotiation comes last.</p>
+  <div class="wrap dx-further-layout">
+    <div class="dx-further-intro">
+      <h2 class="dx-settle">Only if you want to go further.</h2>
+      <p class="lede">The free contract-rate check comes first. Contract renegotiation comes last.</p>
+    </div>
     <div class="dx-later">
       <article>
         <h3 class="dx-settle">The check of totals paid per code</h3>

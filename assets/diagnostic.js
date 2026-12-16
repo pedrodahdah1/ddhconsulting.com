@@ -74,13 +74,26 @@
     window.requestAnimationFrame(updateParallax);
   }
 
-  window.addEventListener("scroll", requestUpdate, { passive: true });
+  var hero = document.querySelector(".page-diagnostic .dx-hero");
+  var header = document.querySelector(".page-diagnostic .site-header");
+
+  function updateHeader() {
+    if (!hero || !header) return;
+    header.classList.toggle("dx-past-hero", hero.getBoundingClientRect().bottom <= 0);
+  }
+
+  window.addEventListener("scroll", function () {
+    updateHeader();
+    requestUpdate();
+  }, { passive: true });
   window.addEventListener("resize", function () {
+    updateHeader();
     if (!parallaxOn()) {
       layers.forEach(function (el) { el.style.transform = ""; });
       return;
     }
     requestUpdate();
   }, { passive: true });
+  updateHeader();
   updateParallax();
 })();
