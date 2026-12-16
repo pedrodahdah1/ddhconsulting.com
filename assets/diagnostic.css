@@ -1,152 +1,206 @@
-/* Diagnostic draft page only. Loaded by diagnostic.html after site.css and rebuild.css.
-   These selectors are scoped to body.page-diagnostic so other pages are unchanged. */
+/* Contract-rate check page only. Loaded after site.css and rebuild.css.
+   Scoped to body.page-diagnostic so other pages are unchanged. */
 
-.page-diagnostic .hero-grid {
-  grid-template-columns: minmax(0, 44rem);
+.page-diagnostic .dx-hero {
+  padding: 88px 0 96px;
 }
 
-.page-diagnostic .dx-aside {
-  display: none;
+.page-diagnostic .dx-hero h1 {
+  font-size: clamp(2.7rem, 5.8vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 13em;
+  margin-bottom: 28px;
 }
 
-.page-diagnostic .dx-order {
+.page-diagnostic .dx-hero .lede {
+  max-width: 38rem;
+  margin-bottom: 32px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.page-diagnostic .dx-hero .cta-row {
+  margin-bottom: 0;
+}
+
+.page-diagnostic .dx-hero .btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  max-width: 100%;
+}
+
+.page-diagnostic .dx-hero .fine {
+  margin-top: 22px;
+  max-width: 32rem;
+}
+
+.page-diagnostic .section {
+  padding: 96px 0;
+  border-top: 0;
+}
+
+.page-diagnostic .dx-band {
+  background: var(--card);
+}
+
+.page-diagnostic .section .lede {
+  margin-bottom: 0;
+}
+
+.page-diagnostic .dx-steps {
   display: grid;
-  gap: 0;
-  margin: 4px 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 56px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.page-diagnostic .dx-order li {
-  padding: 14px 0;
-  border-top: 1px dashed var(--line);
+.page-diagnostic .dx-steps li {
+  padding-top: 22px;
+  border-top: 1.5px solid var(--accent);
 }
 
-.page-diagnostic .dx-order li:last-child {
-  padding-bottom: 0;
+.page-diagnostic .dx-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
 }
 
-.page-diagnostic .dx-order-name {
-  font-family: var(--serif);
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
+.page-diagnostic .dx-steps h3 {
+  font-size: clamp(1.55rem, 2vw, 2rem);
+  line-height: 1.15;
+  margin-bottom: 12px;
+  max-width: 14em;
 }
 
-.page-diagnostic .dx-order p:last-child {
+.page-diagnostic .dx-steps p {
   color: var(--text);
-  font-size: 0.98rem;
+  max-width: 28em;
 }
 
-.page-diagnostic .dx-form-card .field input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]) {
-  border: 1px solid var(--danger);
+.page-diagnostic .dx-later {
+  margin-top: 48px;
 }
 
-.page-diagnostic .dx-request {
+.page-diagnostic .dx-later article {
   display: grid;
-  gap: 8px;
-  align-items: start;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  gap: 20px 40px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
 }
 
-@media (min-width: 900px) {
-  .page-diagnostic .hero-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-    gap: 48px;
-    align-items: start;
-  }
-
-  .page-diagnostic .dx-aside {
-    display: block;
-    margin-top: 8px;
-  }
-
-  .page-diagnostic .dx-request {
-    grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1fr);
-    gap: 48px;
-  }
-
-  .page-diagnostic .dx-request .dx-form-card {
-    max-width: none;
-  }
+.page-diagnostic .dx-later article:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.page-diagnostic .hero .lede {
-  margin-bottom: 28px;
+.page-diagnostic .dx-later h3 {
+  font-size: 1.45rem;
+  line-height: 1.2;
 }
 
-.page-diagnostic .dx-audience {
-  margin-top: 18px;
-  max-width: 42rem;
-}
-
-.page-diagnostic .dx-follow {
-  max-width: 68ch;
+.page-diagnostic .dx-later p {
   color: var(--text);
-}
-
-.page-diagnostic #problem .lede {
-  margin-bottom: 16px;
-}
-
-.page-diagnostic .dx-keep {
   max-width: 40rem;
-  margin-top: 8px;
 }
 
-.page-diagnostic .dx-keep h3 {
-  font-size: 1.35rem;
-  margin-bottom: 8px;
+.page-diagnostic #video .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.page-diagnostic .dx-keep p {
-  color: var(--text);
+.page-diagnostic #video h2 {
+  margin-bottom: 28px;
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 2.6rem);
 }
 
 .page-diagnostic .dx-video {
   width: 100%;
-  max-width: 100%;
+  max-width: 860px;
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px;
+  padding: 28px;
   background: var(--deep);
-  border: 1px solid var(--deep);
-  border-radius: 6px;
-  box-shadow: none;
+  border-radius: 8px;
+  position: relative;
+}
+
+.page-diagnostic .dx-video::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(244, 248, 248, 0.28);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 .page-diagnostic .dx-video p {
+  position: relative;
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  text-transform: none;
   color: var(--on-dark);
 }
 
-.page-diagnostic #video h2 {
-  margin-bottom: 28px;
+.page-diagnostic #faq h2 {
+  margin-bottom: 8px;
+}
+
+.page-diagnostic .dx-close {
+  background: var(--paper-2);
+}
+
+.page-diagnostic .dx-request {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+.page-diagnostic .dx-request-copy .lede {
+  margin-top: 14px;
 }
 
 .page-diagnostic .dx-form-card {
-  max-width: none;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 28px 24px 24px;
+  border-radius: 8px;
+  padding: 36px 32px 32px;
+  box-shadow: 0 18px 40px rgba(12, 44, 48, 0.08);
 }
 
-.page-diagnostic .dx-form-card .lede {
-  margin-bottom: 22px;
+.page-diagnostic .dx-form-card .form-grid {
+  gap: 18px;
+}
+
+.page-diagnostic .dx-form-card .field input:not([type="checkbox"]):not([type="radio"]) {
+  background: var(--paper);
+}
+
+.page-diagnostic .dx-form-card .field input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]) {
+  border: 1px solid var(--danger);
+  background: var(--card);
 }
 
 .page-diagnostic .dx-preview {
-  margin-top: 14px;
-  padding: 12px 14px;
+  margin-top: 16px;
+  padding: 14px 16px;
   background: var(--paper-2);
   border-radius: 6px;
   color: var(--ink);
@@ -159,7 +213,7 @@
 }
 
 .page-diagnostic .dx-secondary {
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .page-diagnostic .dx-secondary a {
@@ -168,12 +222,56 @@
   min-height: 48px;
 }
 
-@media (max-width: 700px) {
-  .page-diagnostic .dx-form-card {
-    padding: 22px 16px 18px;
+@media (min-width: 861px) {
+  .page-diagnostic .dx-steps h3 {
+    min-height: 2.6em;
+  }
+}
+
+@media (min-width: 900px) {
+  .page-diagnostic .dx-hero {
+    padding: 112px 0 128px;
   }
 
-  .page-diagnostic .dx-video {
-    box-shadow: none;
+  .page-diagnostic .dx-request {
+    grid-template-columns: minmax(0, 0.82fr) minmax(320px, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+@media (max-width: 860px) {
+  .page-diagnostic .dx-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .page-diagnostic .dx-later article {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-diagnostic .dx-hero {
+    padding: 48px 0 56px;
+  }
+
+  .page-diagnostic .dx-hero h1 {
+    font-size: clamp(2.35rem, 11vw, 2.85rem);
+    max-width: none;
+  }
+
+  .page-diagnostic .section {
+    padding: 64px 0;
+  }
+
+  .page-diagnostic .dx-form-card {
+    padding: 24px 18px 20px;
+  }
+
+  .page-diagnostic .dx-video::before {
+    inset: 12px;
   }
 }
