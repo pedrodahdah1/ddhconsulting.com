@@ -40,8 +40,18 @@
      Laptop: Burst, https://www.pexels.com/photo/374720/
      Palm shadow: Tiarra Sorte, https://www.pexels.com/photo/palm-tree-shadow-on-minimalist-white-wall-30137579/
 -->
-<!-- Draft page: the site analytics snippet is omitted so a preview does not record page views. -->
 <script>document.documentElement.classList.add("js");</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.addEventListener("load", function () {
+    var s = document.createElement("script");
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-J5QVLV1G6C";
+    s.async = true;
+    s.onload = function () { gtag("js", new Date()); gtag("config", "G-J5QVLV1G6C"); };
+    document.head.appendChild(s);
+  });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -316,13 +326,18 @@
             <input id="dx-email" name="email" type="email" autocomplete="email" required aria-describedby="dx-email-error">
             <p class="field-error" id="dx-email-error" hidden></p>
           </div>
+          <div class="field hp" aria-hidden="true"><label for="companyWebsite">Website</label><input id="companyWebsite" tabindex="-1" autocomplete="off"></div>
         </div>
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Request your free contract-rate check</button>
         </div>
-        <p class="dx-preview" id="dxPreview" role="status" tabindex="-1" hidden>Preview only: this form is not connected yet.</p>
-        <p class="form-note">The check is free and uses public data only.</p>
+        <p class="field-error submit-error" id="dxSubmitError" role="alert" tabindex="-1" hidden></p>
+        <p class="form-note">The check is free and uses public data only. Please do not include patient information. <a href="/privacy.html">Privacy</a>.</p>
       </form>
+      <div class="form-success" id="dxDone" role="status">
+        <h3 tabindex="-1">Thanks.</h3>
+        <p class="lede">Your request is in. We'll email you the page.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -383,17 +398,14 @@
 <script src="assets/diagnostic.js"></script>
 <script>
 (function () {
-  // TODO: Once Pedro approves, wire this the way PR #49 does
-  // (formsubmit ajax, success only on 2xx plus success true, then generate_lead,
-  // with form_error on failure). Do not send, and do not fire analytics, until then.
-  var form = document.getElementById("dxForm");
-  var preview = document.getElementById("dxPreview");
-
   function validEmail(email) {
     var match = email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+/);
     return !!match && match[0] === email;
   }
-
+  function fieldValue(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
   function setField(id, message) {
     var input = document.getElementById(id);
     var err = document.getElementById(id + "-error");
@@ -408,14 +420,12 @@
       if (input) input.removeAttribute("aria-invalid");
     }
   }
-
-  form.addEventListener("submit", function (e) {
+  document.getElementById("dxForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    preview.hidden = true;
-    var name = document.getElementById("dx-name").value.trim();
-    var practice = document.getElementById("dx-practice").value.trim();
-    var npi = document.getElementById("dx-npi").value.trim();
-    var email = document.getElementById("dx-email").value.trim();
+    var name = fieldValue("dx-name");
+    var practice = fieldValue("dx-practice");
+    var npi = fieldValue("dx-npi");
+    var email = fieldValue("dx-email");
     var firstBad = null;
     function bad(id, message) {
       setField(id, message);
@@ -435,8 +445,62 @@
       firstBad.focus();
       return;
     }
-    preview.hidden = false;
-    preview.focus();
+    var honey = document.getElementById("companyWebsite");
+    if (honey && honey.value) return;
+    var btn = e.target.querySelector("button");
+    if (btn.disabled) return;
+    var sendLabel = btn.textContent;
+    var submitError = document.getElementById("dxSubmitError");
+    submitError.hidden = true;
+    submitError.textContent = "";
+    btn.textContent = "Sending...";
+    btn.disabled = true;
+    function showResult() {
+      document.getElementById("dxForm").style.display = "none";
+      var done = document.getElementById("dxDone");
+      done.style.display = "block";
+      var heading = done.querySelector("h3");
+      if (heading) heading.focus();
+    }
+    function showDeliveryError() {
+      submitError.textContent = "";
+      submitError.appendChild(document.createTextNode("That didn't go through. Please try again, or email us at "));
+      var link = document.createElement("a");
+      link.href = "mailto:contact@ddhbiconsulting.com";
+      link.textContent = "contact@ddhbiconsulting.com";
+      submitError.appendChild(link);
+      submitError.appendChild(document.createTextNode("."));
+      submitError.hidden = false;
+      submitError.focus();
+    }
+    var fd = new FormData();
+    fd.append("Name", name);
+    fd.append("email", email);
+    fd.append("Practice name", practice);
+    fd.append("NPI", npi);
+    fd.append("_subject", "Free contract-rate check request: " + practice);
+    fd.append("_template", "table");
+    fd.append("_captcha", "false");
+    fd.append("_honey", honey ? honey.value : "");
+    fetch("https://formsubmit.co/ajax/contact@ddhbiconsulting.com", { method: "POST", body: fd })
+      .then(function (r) {
+        if (!r.ok) throw new Error("status");
+        return r.json();
+      })
+      .then(function (data) {
+        var success = data && data.success;
+        if (success === true || String(success) === "true") return;
+        throw new Error("rejected");
+      })
+      .then(function () {
+        if (typeof gtag === "function") gtag("event", "generate_lead", { form: "rate_check" });
+        showResult();
+      }, function () {
+        btn.textContent = sendLabel;
+        btn.disabled = false;
+        showDeliveryError();
+        if (typeof gtag === "function") gtag("event", "form_error", { form: "rate_check" });
+      });
   });
 })();
 </script>

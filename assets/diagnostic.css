@@ -351,20 +351,6 @@ body.page-diagnostic {
   background: var(--card);
 }
 
-.page-diagnostic .dx-preview {
-  margin-top: 16px;
-  padding: 14px 16px;
-  background: var(--paper-2);
-  border-radius: 6px;
-  color: var(--ink);
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.page-diagnostic .dx-preview[hidden] {
-  display: none !important;
-}
-
 .page-diagnostic .dx-secondary {
   margin-top: 4px;
 }
