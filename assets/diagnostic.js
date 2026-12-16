@@ -9,7 +9,7 @@
 
   if (reduced()) root.classList.add("dx-reduce");
 
-  var reveals = document.querySelectorAll(".page-diagnostic .dx-reveal");
+  var reveals = document.querySelectorAll(".page-diagnostic .dx-reveal, .page-diagnostic .dx-settle, .page-diagnostic .dx-unmask");
 
   function show(el) {
     el.classList.add("is-in");
