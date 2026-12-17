@@ -322,6 +322,7 @@
   }
 
   function orbit(el, items, speed) {
+    el.classList.add("st-orbit");
     var html = '<svg class="st-orbit-path" viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="43" rx="38" ry="34"/><ellipse cx="50" cy="43" rx="24" ry="21"/></svg>';
     html += bloomHTML();
     html += '<div class="st-orbit-ring" style="--orbit:' + (speed || 80) + 's">';
@@ -338,6 +339,7 @@
   }
 
   function pipe(el, steps) {
+    el.classList.add("st-pipe");
     var n = steps.length;
     var html = '<svg class="st-pipe-lines" viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><path id="st-pipe-path" d="';
     var pts = steps.map(function (s) { return s.pos; });
@@ -361,6 +363,7 @@
   }
 
   function fan(el, docs) {
+    el.classList.add("st-fan");
     var html = "";
     docs.forEach(function (d, i) {
       html += '<div class="st-doc" style="--tx:' + d.tx + ";--ty:" + d.ty + ";--rot:" + d.rot + ";--d:" + (i * 120) + 'ms;z-index:' + (i + 1) + '"><div class="st-win" style="opacity:1;transform:none;position:static;--t:' + (7 + i) + "s;--dy:" + (i % 2 ? 8 : -8) + 'px">' + win(d.title, d.inner) + "</div></div>";

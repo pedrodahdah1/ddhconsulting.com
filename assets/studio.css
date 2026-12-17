@@ -928,6 +928,10 @@ footer.site-footer ul a:hover { background-size: 100% 1px; }
 .js .st-ph-copy .cta-row { animation-delay: 560ms; }
 .st-page-hero .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .st-page-hero .chips a {
+  font-family: var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
   padding: 9px 16px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
