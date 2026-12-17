@@ -102,4 +102,4 @@ Write to you and your. Short sentences. Say what happens next.
 - Calls to action go to `/apply.html` and `/checkup.html`.
 - Path A and Path B stay on the briefing page.
 
-Do not decorate a sentence. Do not stack a label above every heading. Motion, if any, is a short fade on a section heading.
+Do not decorate a sentence. Do not stack a label above every heading. Motion lives in assets/studio.css and assets/studio.js: the home hero scene (app windows that tick off a close, with a cursor doing the work), headings that fill in as you scroll, staggered reveals of rows and cards, and small animated windows in each page hero. Motion shows the work being done, never decoration for its own sake. With prefers-reduced-motion, everything shows in its final state and nothing moves.

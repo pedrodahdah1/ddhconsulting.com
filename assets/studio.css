@@ -1058,7 +1058,7 @@ footer.site-footer ul a:hover { background-size: 100% 1px; }
 .check-main .choice { border-radius: 999px; }
 .st-focus-bg {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
 }
 .st-focus-bg::before {
   content: "";
@@ -1070,6 +1070,7 @@ footer.site-footer ul a:hover { background-size: 100% 1px; }
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(11, 85, 91, 0.12), rgba(11, 85, 91, 0));
   pointer-events: none;
+  z-index: -1;
 }
 
 /* ---------- Responsive ---------- */
