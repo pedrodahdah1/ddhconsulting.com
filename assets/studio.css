@@ -1153,3 +1153,5 @@ footer.site-footer ul a:hover { background-size: 100% 1px; }
 .st-dark .recon { color: var(--text); }
 .st-dark .recon .recon-title { color: var(--ink); }
 .st-dark .recon .label { color: var(--muted); }
+.st-orbit .st-orbit-path ellipse,
+.st-pipe svg.st-pipe-lines path { vector-effect: non-scaling-stroke; stroke-width: 1.3; }
