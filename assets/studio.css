@@ -338,8 +338,8 @@ main .text-link:hover { color: var(--accent); border-bottom-color: var(--accent)
 .st-bloom {
   position: absolute;
   left: 50%;
-  top: 41%;
-  width: 25cqw;
+  top: 37%;
+  width: 21cqw;
   aspect-ratio: 1;
   transform: translate(-50%, -50%) scale(0.35);
   opacity: 0;
@@ -550,7 +550,7 @@ main .text-link:hover { color: var(--accent); border-bottom-color: var(--accent)
 .st-w-ledger { --x: 63%; --y: 2%;  --w: 18%; --t: 7.8s; --dy: 11px;  --r0: -1.4deg; --r1: 0.3deg; --d: 120ms; }
 .st-w-close  { --x: 78%; --y: 27%; --w: 19%; --t: 8.2s; --dy: -10px; --r0: 1deg;    --r1: -0.6deg; --d: 200ms; }
 .st-w-mail   { --x: 76%; --y: 66%; --w: 19%; --t: 7.2s; --dy: 9px;   --r0: -0.6deg; --r1: 1deg; --d: 280ms; }
-.st-w-pack   { --x: 36%; --y: 53%; --w: 28%; --t: 9s;   --dy: -8px;  --r0: 0deg;    --r1: 0.4deg; --d: 0ms; z-index: 4; }
+.st-w-pack   { --x: 36%; --y: 69%; --w: 28%; --t: 9s;   --dy: -8px;  --r0: 0deg;    --r1: 0.4deg; --d: 0ms; z-index: 4; }
 
 @container (max-width: 720px) {
   .st-win-body { font-size: 2.1cqw; border-radius: 2cqw; }
@@ -1144,3 +1144,8 @@ footer.site-footer ul a:hover { background-size: 100% 1px; }
   .st-card { position: relative; top: auto; }
   .site-header.is-hidden { transform: none; }
 }
+
+/* The reconciliation card keeps dark text inside the dark services band. */
+.st-dark .recon { color: var(--text); }
+.st-dark .recon .recon-title { color: var(--ink); }
+.st-dark .recon .label { color: var(--muted); }
