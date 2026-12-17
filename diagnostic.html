@@ -27,6 +27,7 @@
 <meta name="theme-color" content="#0C2C30">
 <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/rebuild.css">
@@ -34,12 +35,23 @@
 <link rel="preload" as="image" href="assets/img/rate-check/hero-2x.webp" type="image/webp" media="(min-width: 900px)">
 <link rel="preload" as="image" href="assets/img/rate-check/hero-1x.webp" type="image/webp" media="(max-width: 899px)">
 <!-- Photos, Pexels License, https://www.pexels.com/license/
-     Consult room: Ivan Babydov, https://www.pexels.com/photo/special-medical-bed-desk-and-chairs-in-medical-cabinet-7789616/
-     Blank notebook: Messala Ciulla, https://www.pexels.com/photo/notebook-with-blank-pages-942872/
+     Waiting room: Los Muertos Crew, https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/
+     Original file 5707 by 3805. The frame on the page is the seating, 1706 by 930, so the door signs, the magazines, and the exam table stay out.
+     Laptop: Burst, https://www.pexels.com/photo/374720/
      Palm shadow: Tiarra Sorte, https://www.pexels.com/photo/palm-tree-shadow-on-minimalist-white-wall-30137579/
 -->
-<!-- Draft page: the site analytics snippet is omitted so a preview does not record page views. -->
 <script>document.documentElement.classList.add("js");</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.addEventListener("load", function () {
+    var s = document.createElement("script");
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-J5QVLV1G6C";
+    s.async = true;
+    s.onload = function () { gtag("js", new Date()); gtag("config", "G-J5QVLV1G6C"); };
+    document.head.appendChild(s);
+  });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +81,7 @@
           "name": "Is this HIPAA-safe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The free contract-rate check does not use PHI. The check of totals paid per code uses practice totals and does not use PHI. Recovery work is HIPAA-eligible with a signed BAA and the correct configuration."
+            "text": "The free contract-rate check uses no patient data. The check of totals paid per code uses practice totals, still with no patient data. Recovery work is HIPAA-eligible with a signed BAA and the correct configuration."
           }
         },
         {
@@ -85,7 +97,7 @@
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The free contract-rate check and the paid-by-code check are free. Any recovery work has a fixed scope with the fee agreed in writing before work starts."
+            "text": "The check is free, and any recovery work has a fixed scope with the fee agreed in writing first."
           }
         },
         {
@@ -93,7 +105,7 @@
           "name": "What do you need from us?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your name, the practice name, your NPI, and an email. We do not need patient data or a login to your systems. The paid-by-code check needs practice totals by code, and recovery needs a signed BAA plus the files in the written scope."
+            "text": "Your name, the practice name, your NPI, and an email. We do not need patient data or a login to your systems. The check of totals paid per code needs practice totals by code, and recovery needs a signed BAA plus the files in the written scope."
           }
         },
         {
@@ -101,7 +113,7 @@
           "name": "Who sees our data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We build the free contract-rate check from your NPI and from rates that are already public, then email it to you. For the paid-by-code check we see the practice totals you send, and recovery files stay under the signed BAA. We do not sell your information."
+            "text": "We build the free contract-rate check from your NPI and from rates that are already public, then email it to you. For the check of totals paid per code we see the practice totals you send, and recovery files stay under the signed BAA. We do not sell your information."
           }
         }
       ]
@@ -133,9 +145,7 @@
       <a href="/briefing.html">AI briefing</a>
     </nav>
     <div class="header-actions">
-      <a class="header-book" href="https://calendly.com/pedroodahdah/30min" target="_blank" rel="noopener">Book a call</a>
-      <a class="header-book header-health" href="/checkup.html">Health Check</a>
-      <a class="btn btn-primary" href="/apply.html" aria-label="Free Reporting Review"><span class="cta-full">Free Reporting Review</span><span class="cta-short">Free review</span></a>
+      <a class="btn btn-primary header-cta" href="#request" aria-label="Request your free contract-rate check"><span class="cta-full">Free rate check</span><span class="cta-short">Rate check</span></a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
   </div>
@@ -147,75 +157,78 @@
     <a href="/briefing.html">AI briefing</a>
     <a href="https://calendly.com/pedroodahdah/30min" target="_blank" rel="noopener">Book a call</a>
     <a href="/checkup.html">Health Check</a>
-    <a class="btn btn-primary" href="/apply.html">Free Reporting Review</a>
+    <a href="/apply.html">Free Reporting Review</a>
   </div>
 </header>
 <main id="main">
 
 <section class="hero dx-hero" id="top">
-  <div class="dx-hero-media">
-    <div class="dx-parallax" data-parallax>
-      <picture>
-        <source type="image/webp" media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.webp">
-        <source type="image/webp" srcset="assets/img/rate-check/hero-1x.webp">
-        <source media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.jpg">
-        <img class="dx-kenburns dx-grade" src="assets/img/rate-check/hero-1x.jpg" width="2128" height="1560" alt="Consult room with a wood desk, two chairs, and daylight through white blinds.">
-      </picture>
+  <div class="dx-hero-split">
+    <div class="dx-hero-copy dx-reveal">
+      <p class="eyebrow">Miami and South Florida</p>
+      <h1><span class="dx-line">We'll put your</span><span class="dx-line">rates next to</span><span class="dx-line"><em>nearby practices</em>.</span></h1>
+      <p class="lede">We'll run a free contract-rate check from your NPI and the in-network rates that payers publish under the federal Transparency in Coverage rule. You get one page on common codes, and you keep it.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#request">Request your free contract-rate check</a>
+      </div>
+      <p class="fine">For independent practices, as part of reconciliation and accounts receivable.</p>
     </div>
-    <div class="dx-hero-shade"></div>
-  </div>
-  <div class="wrap dx-hero-copy dx-reveal">
-    <p class="eyebrow">Miami and South Florida</p>
-    <h1><span class="dx-line">We'll put your rates next to</span><span class="dx-line">nearby practices.</span></h1>
-    <p class="lede">We'll run a free contract-rate check from your NPI and the in-network rates that payers publish under the federal Transparency in Coverage rule. You get one page on common codes, and you keep it.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#request">Request your free contract-rate check</a>
+    <div class="dx-hero-media">
+      <div class="dx-parallax" data-parallax>
+        <picture>
+          <source type="image/webp" media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.webp">
+          <source type="image/webp" srcset="assets/img/rate-check/hero-1x.webp">
+          <source media="(min-width: 900px)" srcset="assets/img/rate-check/hero-2x.jpg">
+          <img class="dx-kenburns" src="assets/img/rate-check/hero-1x.jpg" width="853" height="465" alt="Bright waiting room with wood chairs and a low table.">
+        </picture>
+      </div>
     </div>
-    <p class="fine">For independent practices, as part of reconciliation and accounts receivable.</p>
   </div>
 </section>
 
-<section class="section dx-band" id="steps">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 class="dx-settle">From your NPI to one page.</h2>
-    <p class="lede">No patient data, and no login to your systems.</p>
-    <div class="dx-work">
-    <ol class="dx-steps">
-      <li class="dx-reveal" style="--dx-delay: 0ms">
-        <p class="dx-kicker">One</p>
-        <h3 class="dx-settle">You send your NPI</h3>
-        <p>We need your name, the practice, the NPI, and an email.</p>
-      </li>
-      <li class="dx-reveal" style="--dx-delay: 100ms">
-        <p class="dx-kicker">Two</p>
-        <h3 class="dx-settle">We'll compare the published rates</h3>
-        <p>We'll set your in-network rates next to nearby practices on common codes.</p>
-      </li>
-      <li class="dx-reveal" style="--dx-delay: 200ms">
-        <p class="dx-kicker">Three</p>
-        <h3 class="dx-settle">You keep the page</h3>
-        <p>We'll send it to you, and it stays with you.</p>
-      </li>
-    </ol>
-    <figure class="dx-report dx-reveal" style="--dx-delay: 120ms">
-      <picture>
-        <source type="image/webp" srcset="assets/img/rate-check/desk-1x.webp 1200w, assets/img/rate-check/desk-2x.webp 2400w" sizes="(min-width: 980px) 38vw, 92vw">
-        <img class="dx-grade dx-unmask" src="assets/img/rate-check/desk-1x.jpg" srcset="assets/img/rate-check/desk-1x.jpg 1200w, assets/img/rate-check/desk-2x.jpg 2400w" sizes="(min-width: 980px) 38vw, 92vw" width="1200" height="795" alt="Open blank notebook on a wood desk." loading="lazy" decoding="async">
-      </picture>
-    </figure>
+<section class="section" id="steps">
+  <div class="wrap dx-steps-layout">
+    <div class="dx-steps-intro">
+      <h2 class="dx-settle">From your NPI to one page.</h2>
+      <p class="lede">No patient data, and no login to your systems.</p>
+    </div>
+    <div>
+      <ol class="dx-steps">
+        <li class="dx-reveal" style="--dx-delay: 0ms">
+          <p class="dx-num">01</p>
+          <h3 class="dx-settle">You send your NPI</h3>
+          <p>We need your name, the practice, the NPI, and an email.</p>
+        </li>
+        <li class="dx-reveal" style="--dx-delay: 100ms">
+          <p class="dx-num">02</p>
+          <h3 class="dx-settle">We'll compare the published rates</h3>
+          <p>We'll set your in-network rates next to nearby practices on common codes.</p>
+        </li>
+        <li class="dx-reveal" style="--dx-delay: 200ms">
+          <p class="dx-num">03</p>
+          <h3 class="dx-settle">You keep the page</h3>
+          <p>We'll send it to you, and it stays with you.</p>
+        </li>
+      </ol>
+      <figure class="dx-report dx-reveal" style="--dx-delay: 120ms">
+        <picture>
+          <source type="image/webp" srcset="assets/img/rate-check/report-1x.webp 1089w, assets/img/rate-check/report-2x.webp 2178w" sizes="(min-width: 980px) 42vw, 92vw">
+          <img class="dx-unmask" src="assets/img/rate-check/report-1x.jpg" srcset="assets/img/rate-check/report-1x.jpg 1089w, assets/img/rate-check/report-2x.jpg 2178w" sizes="(min-width: 980px) 42vw, 92vw" width="1089" height="850" alt="Laptop open on a desk, with the screen out of focus." loading="lazy" decoding="async">
+        </picture>
+      </figure>
     </div>
   </div>
 </section>
 
 <section class="section dx-reveal" id="further">
-  <div class="wrap">
-    <p class="eyebrow">After the check</p>
-    <h2 class="dx-settle">Only if you want to go further.</h2>
-    <p class="lede">The free contract-rate check comes first. Contract renegotiation comes last.</p>
+  <div class="wrap dx-further-layout">
+    <div class="dx-further-intro">
+      <h2 class="dx-settle">Only if you want to go further.</h2>
+      <p class="lede">The free contract-rate check comes first. Contract renegotiation comes last.</p>
+    </div>
     <div class="dx-later">
       <article>
-        <h3 class="dx-settle">Totals paid per code</h3>
+        <h3 class="dx-settle">The check of totals paid per code</h3>
         <p>Optional. You share practice totals by code, still with no patient data, and we'll set what you were paid next to the published rate.</p>
       </article>
       <article>
@@ -230,7 +243,7 @@
   </div>
 </section>
 
-<section class="section dx-band dx-reveal" id="video">
+<section class="section dx-band dx-reveal" id="video" hidden>
   <div class="wrap">
     <h2 class="dx-settle">Walkthrough</h2>
     <!-- Script is being written by DDH President / LinkedIn. -->
@@ -253,7 +266,7 @@
       <h2 class="dx-settle">Questions</h2>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Is this HIPAA-safe?<span aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>The free contract-rate check does not use PHI. The check of totals paid per code uses practice totals and does not use PHI. Recovery work is HIPAA-eligible with a signed BAA and the correct configuration.</div></div>
+        <div class="faq-a"><div>The free contract-rate check uses no patient data. The check of totals paid per code uses practice totals, still with no patient data. Recovery work is HIPAA-eligible with a signed BAA and the correct configuration.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">My billing company already does this<span aria-hidden="true">+</span></button>
@@ -261,15 +274,15 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What does it cost?<span aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>The free contract-rate check and the paid-by-code check are free. Any recovery work has a fixed scope with the fee agreed in writing before work starts.</div></div>
+        <div class="faq-a"><div>The check is free, and any recovery work has a fixed scope with the fee agreed in writing first.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What do you need from us?<span aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>Your name, the practice name, your NPI, and an email. We do not need patient data or a login to your systems. The paid-by-code check needs practice totals by code, and recovery needs a signed BAA plus the files in the written scope.</div></div>
+        <div class="faq-a"><div>Your name, the practice name, your NPI, and an email. We do not need patient data or a login to your systems. The check of totals paid per code needs practice totals by code, and recovery needs a signed BAA plus the files in the written scope.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Who sees our data?<span aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>We build the free contract-rate check from your NPI and from rates that are already public, then email it to you. For the paid-by-code check we see the practice totals you send, and recovery files stay under the signed BAA. We do not sell your information.</div></div>
+        <div class="faq-a"><div>We build the free contract-rate check from your NPI and from rates that are already public, then email it to you. For the check of totals paid per code we see the practice totals you send, and recovery files stay under the signed BAA. We do not sell your information.</div></div>
       </div>
     </div>
   </div>
@@ -285,9 +298,9 @@
   <div class="dx-close-shade" aria-hidden="true"></div>
   <div class="wrap dx-request">
     <div class="dx-request-copy dx-reveal">
-      <p class="eyebrow">Request the check</p>
       <h2 class="dx-settle">Send us your NPI.</h2>
-      <p class="lede">We'll email you the page. You keep it.</p>
+      <p class="lede">The page is yours to keep.</p>
+      <p class="dx-talk">Rather talk first? <a class="text-link" href="https://calendly.com/pedroodahdah/30min" target="_blank" rel="noopener">Book a call</a></p>
     </div>
     <div class="dx-form-card dx-reveal" style="--dx-delay: 100ms">
       <form id="dxForm" class="form-stack" novalidate>
@@ -313,14 +326,18 @@
             <input id="dx-email" name="email" type="email" autocomplete="email" required aria-describedby="dx-email-error">
             <p class="field-error" id="dx-email-error" hidden></p>
           </div>
+          <div class="field hp" aria-hidden="true"><label for="companyWebsite">Website</label><input id="companyWebsite" tabindex="-1" autocomplete="off"></div>
         </div>
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Request your free contract-rate check</button>
         </div>
-        <p class="dx-preview" id="dxPreview" role="status" tabindex="-1" hidden>Preview only: this form is not connected yet.</p>
-        <p class="form-note">The check is free and uses public data only.</p>
-        <p class="dx-secondary"><a class="text-link" href="https://calendly.com/pedroodahdah/30min" target="_blank" rel="noopener">Book a call</a></p>
+        <p class="field-error submit-error" id="dxSubmitError" role="alert" tabindex="-1" hidden></p>
+        <p class="form-note">The check is free and uses public data only. Please do not include patient information. <a href="/privacy.html">Privacy</a>.</p>
       </form>
+      <div class="form-success" id="dxDone" role="status">
+        <h3 tabindex="-1">Thanks.</h3>
+        <p class="lede">Your request is in. We'll email you the page.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -340,7 +357,7 @@
       </svg>
         <span class="brand-name">DDH Consulting</span>
       </a>
-      <p>Fractional data lead for healthcare operators. Pipelines, Power BI, the monthly close and automation, run for you every month.</p>
+      <p>For independent physician practices in Miami and South Florida.</p>
       <p class="label place">Miami, FL<br>Working with teams<br>across the US</p>
     </div>
     <div>
@@ -381,17 +398,14 @@
 <script src="assets/diagnostic.js"></script>
 <script>
 (function () {
-  // TODO: Once Pedro approves, wire this the way PR #49 does
-  // (formsubmit ajax, success only on 2xx plus success true, then generate_lead,
-  // with form_error on failure). Do not send, and do not fire analytics, until then.
-  var form = document.getElementById("dxForm");
-  var preview = document.getElementById("dxPreview");
-
   function validEmail(email) {
     var match = email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+/);
     return !!match && match[0] === email;
   }
-
+  function fieldValue(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
   function setField(id, message) {
     var input = document.getElementById(id);
     var err = document.getElementById(id + "-error");
@@ -406,14 +420,12 @@
       if (input) input.removeAttribute("aria-invalid");
     }
   }
-
-  form.addEventListener("submit", function (e) {
+  document.getElementById("dxForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    preview.hidden = true;
-    var name = document.getElementById("dx-name").value.trim();
-    var practice = document.getElementById("dx-practice").value.trim();
-    var npi = document.getElementById("dx-npi").value.trim();
-    var email = document.getElementById("dx-email").value.trim();
+    var name = fieldValue("dx-name");
+    var practice = fieldValue("dx-practice");
+    var npi = fieldValue("dx-npi");
+    var email = fieldValue("dx-email");
     var firstBad = null;
     function bad(id, message) {
       setField(id, message);
@@ -433,8 +445,62 @@
       firstBad.focus();
       return;
     }
-    preview.hidden = false;
-    preview.focus();
+    var honey = document.getElementById("companyWebsite");
+    if (honey && honey.value) return;
+    var btn = e.target.querySelector("button");
+    if (btn.disabled) return;
+    var sendLabel = btn.textContent;
+    var submitError = document.getElementById("dxSubmitError");
+    submitError.hidden = true;
+    submitError.textContent = "";
+    btn.textContent = "Sending...";
+    btn.disabled = true;
+    function showResult() {
+      document.getElementById("dxForm").style.display = "none";
+      var done = document.getElementById("dxDone");
+      done.style.display = "block";
+      var heading = done.querySelector("h3");
+      if (heading) heading.focus();
+    }
+    function showDeliveryError() {
+      submitError.textContent = "";
+      submitError.appendChild(document.createTextNode("That didn't go through. Please try again, or email us at "));
+      var link = document.createElement("a");
+      link.href = "mailto:contact@ddhbiconsulting.com";
+      link.textContent = "contact@ddhbiconsulting.com";
+      submitError.appendChild(link);
+      submitError.appendChild(document.createTextNode("."));
+      submitError.hidden = false;
+      submitError.focus();
+    }
+    var fd = new FormData();
+    fd.append("Name", name);
+    fd.append("email", email);
+    fd.append("Practice name", practice);
+    fd.append("NPI", npi);
+    fd.append("_subject", "Free contract-rate check request: " + practice);
+    fd.append("_template", "table");
+    fd.append("_captcha", "false");
+    fd.append("_honey", honey ? honey.value : "");
+    fetch("https://formsubmit.co/ajax/contact@ddhbiconsulting.com", { method: "POST", body: fd })
+      .then(function (r) {
+        if (!r.ok) throw new Error("status");
+        return r.json();
+      })
+      .then(function (data) {
+        var success = data && data.success;
+        if (success === true || String(success) === "true") return;
+        throw new Error("rejected");
+      })
+      .then(function () {
+        if (typeof gtag === "function") gtag("event", "generate_lead", { form: "rate_check" });
+        showResult();
+      }, function () {
+        btn.textContent = sendLabel;
+        btn.disabled = false;
+        showDeliveryError();
+        if (typeof gtag === "function") gtag("event", "form_error", { form: "rate_check" });
+      });
   });
 })();
 </script>
