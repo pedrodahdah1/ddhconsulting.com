@@ -62,6 +62,11 @@ body:has(.st-hero, .st-page-hero) .site-header:not(.is-condensed) { background: 
 
 /* ---------- Bands ---------- */
 
+/* Older id rules in site.css set their own padding; color bands need the full one. */
+#build.st-section,
+#how.st-section { padding: clamp(80px, 11vw, 152px) 0; border-top: 0; }
+section#services { padding: 0; }
+
 .blk-aqua { background: var(--aqua); }
 .blk-sand { background: var(--sand); }
 .blk-paper { background: var(--paper); }
@@ -118,6 +123,9 @@ body:has(.st-hero, .st-page-hero) .site-header:not(.is-condensed) { background: 
   gap: clamp(28px, 4vw, 56px);
   text-align: center;
 }
+.blk-icon { display: flex; flex-direction: column; }
+.blk-icon .st-see { margin-top: auto; }
+.blk-icon > p:not(.st-see) { margin-bottom: 18px; }
 .blk-icon .blk-mark {
   width: clamp(96px, 9vw, 128px);
   height: auto;
@@ -128,7 +136,6 @@ body:has(.st-hero, .st-page-hero) .site-header:not(.is-condensed) { background: 
 .blk-icon h3 { font-size: clamp(1.3rem, 1.7vw, 1.55rem); line-height: 1.15; margin-bottom: 12px; }
 .blk-icon p { color: var(--text); font-size: 1rem; }
 .blk-icon .st-see {
-  margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
   color: var(--ink);
