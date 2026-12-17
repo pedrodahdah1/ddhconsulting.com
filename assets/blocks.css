@@ -1,0 +1,456 @@
+/* Color-block layer. Loaded after studio.css on every page but the rate check.
+   Full-bleed bands of flat color, large solid circles behind photos and
+   animated windows, round buttons, and a solid header once you scroll.
+   Brass stays on the primary button only. Everything else is petrol,
+   its tints, sand and ink. */
+
+:root {
+  --aqua: #DCECEB;
+  --aqua-2: #C3DEDD;
+  --sand: #F6F0E6;
+  --sand-2: #E9DCC6;
+  --blk-radius: 28px;
+}
+
+/* ---------- Type and buttons ---------- */
+
+body { letter-spacing: 0.003em; }
+
+.btn,
+.site-header .header-actions .btn,
+.close-band .btn {
+  border-radius: 999px;
+  padding-left: 28px;
+  padding-right: 28px;
+  letter-spacing: 0.015em;
+}
+.site-header .header-actions .btn { padding-left: 20px; padding-right: 20px; }
+
+.blk-eyebrow {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+/* ---------- Header: matches the band under it, then turns solid petrol ---------- */
+
+body:has(.st-hero, .st-page-hero) .site-header:not(.is-condensed) { background: var(--aqua); }
+.site-header.is-condensed {
+  background: var(--accent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: 0 10px 30px -18px rgba(12, 44, 48, 0.55);
+}
+.site-header.is-condensed .brand-name,
+.site-header.is-condensed .nav-links a,
+.site-header.is-condensed .nav-links a[aria-current="page"],
+.site-header.is-condensed .header-book { color: var(--on-dark); }
+.site-header.is-condensed .nav-links a::after { background: var(--on-dark); }
+.site-header.is-condensed .header-book { border-bottom-color: rgba(244, 248, 248, 0.45); }
+.site-header.is-condensed .header-book:hover { color: var(--white); border-bottom-color: var(--white); }
+.site-header.is-condensed .brand svg rect { fill: var(--on-dark); }
+.site-header.is-condensed .brand svg g { stroke: var(--accent); }
+.site-header.is-condensed .btn-primary { border: 2px solid var(--on-dark); }
+.site-header.is-condensed .menu-btn { color: var(--on-dark); border-color: rgba(244, 248, 248, 0.6); }
+.site-header.is-condensed :focus-visible { outline-color: var(--on-dark); }
+
+/* ---------- Bands ---------- */
+
+/* Older id rules in site.css set their own padding; color bands need the full one. */
+#build.st-section,
+#how.st-section { padding: clamp(80px, 11vw, 152px) 0; border-top: 0; }
+section#services { padding: 0; }
+
+.blk-aqua { background: var(--aqua); }
+.blk-sand { background: var(--sand); }
+.blk-paper { background: var(--paper); }
+.blk-white { background: var(--card); }
+.blk-petrol { background: var(--accent); color: var(--mist); }
+
+/* A solid circle. Size and place it with --d, --x, --y. */
+.blk-dot {
+  position: absolute;
+  width: var(--d, 320px);
+  height: var(--d, 320px);
+  left: var(--x, auto);
+  top: var(--y, auto);
+  border-radius: 50%;
+  background: var(--c, var(--petrol-3));
+  pointer-events: none;
+}
+
+/* ---------- Home hero ---------- */
+
+.st-hero { background: var(--aqua); isolation: isolate; }
+.st-hero::before,
+.st-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.st-hero::before {
+  width: clamp(260px, 34vw, 520px);
+  height: clamp(260px, 34vw, 520px);
+  left: max(-12vw, -180px);
+  bottom: max(-14vw, -200px);
+  background: var(--petrol-3);
+}
+.st-hero::after {
+  width: clamp(180px, 22vw, 340px);
+  height: clamp(180px, 22vw, 340px);
+  right: max(-6vw, -90px);
+  top: clamp(180px, 26vw, 360px);
+  background: var(--sand-2);
+}
+.js .st-hero::before { animation: blk-rise 1400ms var(--st-ease) both 200ms; }
+.js .st-hero::after { animation: blk-rise 1400ms var(--st-ease) both 380ms; }
+@keyframes blk-rise { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+.st-hero .st-bloom .st-glow { fill: rgba(11, 85, 91, 0.22); }
+
+/* ---------- Four problems: flat geometric marks ---------- */
+
+.blk-icons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  text-align: center;
+}
+.blk-icon { display: flex; flex-direction: column; }
+.blk-icon .st-see { margin-top: auto; }
+.blk-icon > p:not(.st-see) { margin-bottom: 18px; }
+.blk-icon .blk-mark {
+  width: clamp(96px, 9vw, 128px);
+  height: auto;
+  margin: 0 auto 26px;
+  display: block;
+  overflow: visible;
+}
+.blk-icon h3 { font-size: clamp(1.3rem, 1.7vw, 1.55rem); line-height: 1.15; margin-bottom: 12px; }
+.blk-icon p { color: var(--text); font-size: 1rem; }
+.blk-icon .st-see {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+.blk-icon .st-see span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.blk-cta { text-align: center; margin-top: clamp(40px, 5vw, 64px); }
+
+/* The shapes slide into place when the column comes into view. */
+.blk-mark > * { transition: transform 1100ms var(--st-ease), opacity 900ms var(--st-ease); transform-box: fill-box; transform-origin: center; }
+.js .blk-icon:not(.is-in) .blk-mark .m1 { transform: translate(-14px, 10px); opacity: 0; }
+.js .blk-icon:not(.is-in) .blk-mark .m2 { transform: translate(14px, -10px); opacity: 0; }
+.js .blk-icon:not(.is-in) .blk-mark .m3 { transform: scale(0.4); opacity: 0; }
+.blk-mark .m2 { transition-delay: 120ms; }
+.blk-mark .m3 { transition-delay: 240ms; }
+.blk-icon:hover .blk-mark .m1 { transform: translate(-3px, 2px); }
+.blk-icon:hover .blk-mark .m2 { transform: translate(3px, -2px); }
+
+/* ---------- Photo beside a solid panel ---------- */
+
+.blk-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(460px, 46vw, 680px);
+}
+.blk-split-photo { position: relative; overflow: hidden; margin: 0; background: var(--paper-2); }
+.blk-split-photo picture,
+.blk-split-photo img { width: 100%; height: 100%; display: block; }
+.blk-split-photo img { object-fit: cover; object-position: var(--pos, 50% 50%); }
+.js .blk-split-photo img { transform: scale(1.12); transition: transform 1800ms var(--st-ease); }
+.js .blk-split-photo.is-in img { transform: none; }
+.blk-split-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(48px, 7vw, 112px) clamp(28px, 7vw, 120px);
+}
+.blk-split-panel > :not(.blk-dot) { position: relative; z-index: 1; max-width: 34rem; }
+.blk-split-panel h2 { margin-bottom: 22px; }
+.blk-split-panel.blk-petrol h2 { color: var(--on-dark); }
+.blk-split-panel.blk-petrol .lede { color: var(--mist); margin-bottom: 30px; }
+.blk-split-panel.blk-petrol .text-link { color: var(--on-dark); border-bottom-color: rgba(244, 248, 248, 0.5); align-self: flex-start; }
+.blk-split-panel.blk-petrol :focus-visible { outline-color: var(--on-dark); }
+.blk-split-panel .blk-dot { z-index: 0; }
+.js .blk-petrol .st-fill { background-image: linear-gradient(90deg, var(--on-dark) 0 50%, rgba(244, 248, 248, 0.34) 50% 100%); }
+
+/* Service rows on a light band, under the split. */
+.blk-svc-band { padding: clamp(64px, 8vw, 112px) 0 clamp(80px, 10vw, 140px); }
+.blk-svc-band .st-svc .change { color: var(--ink); }
+.blk-svc-band .st-svc .change strong { color: var(--accent); }
+.blk-svc-band .st-svc .st-row > div > p:not(.change) { color: var(--text); }
+.blk-svc-band .st-row .st-num { color: var(--accent); }
+.blk-svc-band .text-link { color: var(--accent); }
+
+/* ---------- Steps beside a photo on circles ---------- */
+
+.blk-approach {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 112px);
+  align-items: start;
+}
+.blk-art {
+  position: sticky;
+  top: 110px;
+  aspect-ratio: 4 / 5;
+  isolation: isolate;
+}
+.blk-art .blk-dot { z-index: -1; transition: transform 1400ms var(--st-ease); }
+.blk-art .blk-dot.a { --d: 72%; --x: -14%; --y: -6%; --c: var(--accent); }
+.blk-art .blk-dot.b { --d: 58%; --x: 46%; --y: 52%; --c: var(--petrol-3); }
+.js .blk-art:not(.is-in) .blk-dot.a { transform: translate(-30px, -20px) scale(0.85); }
+.js .blk-art:not(.is-in) .blk-dot.b { transform: translate(30px, 30px) scale(0.85); }
+.blk-arch {
+  position: absolute;
+  inset: 8% 6% 0 10%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 999px 999px var(--blk-radius) var(--blk-radius);
+  background: var(--paper-2);
+  box-shadow: 0 40px 80px -40px rgba(12, 44, 48, 0.45);
+}
+.blk-arch picture,
+.blk-arch img { width: 100%; height: 100%; display: block; }
+.blk-arch img { object-fit: cover; object-position: var(--pos, 50% 50%); }
+
+.blk-approach .st-head { margin-bottom: 40px; }
+.blk-approach .st-steps {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0 0 0 44px;
+}
+.blk-approach .st-steps::before,
+.blk-approach .st-steps::after {
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  right: auto;
+  width: 2px;
+  height: auto;
+}
+.blk-approach .st-steps::after { transform: scaleY(var(--p, 0)); transform-origin: top; }
+.blk-approach .st-step { padding: 0 0 40px; }
+.blk-approach .st-step:last-child { padding-bottom: 0; }
+.blk-approach .st-step::before { top: 4px; left: -44px; }
+.blk-approach .st-step .st-kicker {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.blk-approach .st-step h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.blk-approach .st-step p { max-width: 34rem; }
+.blk-approach .section-link { margin-top: 44px; }
+.blk-approach .st-step .tag { display: inline-block; }
+
+/* ---------- Who we work with (home) ---------- */
+
+.st-who figure { border-radius: var(--blk-radius); }
+.js .st-unmask { clip-path: inset(18% 0 0 0 round var(--blk-radius)); }
+.js .st-unmask.is-in { clip-path: inset(0 0 0 0 round var(--blk-radius)); }
+.st-who a:nth-child(odd) figure { border-radius: 999px 999px var(--blk-radius) var(--blk-radius); }
+.js .st-who a:nth-child(odd) .st-unmask { clip-path: inset(18% 0 0 0 round 999px 999px var(--blk-radius) var(--blk-radius)); }
+.js .st-who a:nth-child(odd) .st-unmask.is-in { clip-path: inset(0 0 0 0 round 999px 999px var(--blk-radius) var(--blk-radius)); }
+.st-note { border-radius: var(--blk-radius); background: var(--aqua); border-color: transparent; }
+
+/* ---------- Offers, data panels, FAQ ---------- */
+
+.st-offer { border-radius: var(--blk-radius); background: var(--card); border-color: transparent; }
+.st-offer.is-main { background: var(--accent); border-color: var(--accent); }
+.st-offer.is-main .st-kicker { color: var(--aqua-2); }
+.st-panels { border-radius: var(--blk-radius); }
+.st-panel:first-child { background: var(--accent); position: relative; overflow: hidden; isolation: isolate; }
+.st-panel:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1;
+  right: -26%;
+  bottom: -34%;
+  border-radius: 50%;
+  background: var(--petrol-2);
+}
+.st-panel:last-child { background: var(--sand); }
+.js .st-panel .st-fill { background-image: linear-gradient(90deg, var(--on-dark) 0 50%, rgba(244, 248, 248, 0.34) 50% 100%); }
+
+/* ---------- Closing band: petrol, with circles cut by the edges ---------- */
+
+.close-band { background: var(--accent); isolation: isolate; }
+.close-band .st-aura { display: none; }
+.close-band::before,
+.close-band::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 1600ms var(--st-ease);
+}
+.close-band::before {
+  width: clamp(240px, 32vw, 480px);
+  aspect-ratio: 1;
+  left: max(-10vw, -150px);
+  top: max(-12vw, -170px);
+  background: var(--petrol-2);
+}
+.close-band::after {
+  width: clamp(200px, 26vw, 400px);
+  aspect-ratio: 1;
+  right: max(-8vw, -120px);
+  bottom: max(-12vw, -180px);
+  background: var(--deep);
+}
+.close-band .lede,
+.close-band .ticks li,
+.close-band .alt { color: var(--mist); }
+
+/* ---------- Inner page heroes ---------- */
+
+.st-page-hero { background: var(--aqua); }
+.st-ph-art { position: relative; isolation: isolate; }
+.st-ph-art::before,
+.st-ph-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.st-ph-art::before {
+  width: 74%;
+  aspect-ratio: 1;
+  left: -6%;
+  top: 2%;
+  background: var(--petrol-3);
+}
+.st-ph-art::after {
+  width: 46%;
+  aspect-ratio: 1;
+  right: -4%;
+  bottom: -2%;
+  background: var(--sand-2);
+}
+.js .st-ph-art::before { animation: blk-rise 1300ms var(--st-ease) both 150ms; }
+.js .st-ph-art::after { animation: blk-rise 1300ms var(--st-ease) both 320ms; }
+.st-page-hero .chips a { background: var(--card); border-color: transparent; }
+
+/* ---------- Inner page bands ---------- */
+
+/* Each block alternates a full-bleed band of color. */
+.st-body .service-block,
+.st-body .sample-block,
+.st-body .audience { border-top: 0; position: relative; }
+.st-body .service-block:nth-of-type(even),
+.st-body .sample-block:nth-of-type(even),
+.st-body .audience:nth-of-type(even) {
+  background: var(--sand);
+  box-shadow: 0 0 0 100vmax var(--sand);
+  clip-path: inset(0 -100vmax);
+}
+.st-body .service-block:nth-of-type(odd),
+.st-body .sample-block:nth-of-type(odd),
+.st-body .audience:nth-of-type(odd) {
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Who we work with: each photo sits on a solid circle. */
+.st-body .audience { padding: clamp(64px, 8vw, 112px) 0; gap: clamp(32px, 6vw, 96px); isolation: isolate; }
+.st-body .audience .photo { position: relative; }
+.st-body .audience .photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 62%;
+  aspect-ratio: 1;
+  left: -10%;
+  top: -16%;
+  border-radius: 50%;
+  background: var(--petrol-3);
+}
+.st-body .audience:nth-of-type(even) .photo::before { left: auto; right: -10%; top: auto; bottom: -16%; background: var(--accent); }
+.st-body .audience .photo img { border: 0; border-radius: var(--blk-radius); box-shadow: 0 34px 70px -40px rgba(12, 44, 48, 0.5); }
+.st-body .audience .copy { padding: 0; }
+.st-body .audience .fix .label { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; color: var(--accent); }
+.st-body .roles { padding: 40px 0 72px; }
+
+.st-body .photo-band img { border: 0; border-radius: var(--blk-radius); }
+.st-body .deliver,
+.st-body .need { background: var(--card); border-color: transparent; padding: 24px 28px 14px; margin: 16px 0; }
+.st-body .deliver h3,
+.st-body .need h3 { margin-bottom: 10px; }
+.st-body .deliver li:last-child,
+.st-body .need li:last-child { padding-bottom: 6px; }
+.st-body .service-block:nth-of-type(odd) .deliver,
+.st-body .service-block:nth-of-type(odd) .need { background: var(--card); }
+
+/* ---------- Footer ---------- */
+
+footer.site-footer { background: var(--deep); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .blk-icons { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+  .blk-approach .st-steps::before,
+  .blk-approach .st-steps::after { display: block; }
+  .blk-approach .st-step { border-top: 0; }
+}
+
+@media (max-width: 980px) {
+  .blk-split { grid-template-columns: 1fr; min-height: 0; }
+  .blk-split-photo { aspect-ratio: 4 / 3; }
+  .blk-approach { grid-template-columns: 1fr; }
+  .blk-art { position: relative; top: auto; max-width: 420px; width: 100%; margin: 0 auto; }
+  .st-who a:nth-child(odd) figure,
+  .js .st-who a:nth-child(odd) .st-unmask,
+  .js .st-who a:nth-child(odd) .st-unmask.is-in { border-radius: var(--blk-radius); clip-path: inset(0 0 0 0 round var(--blk-radius)); }
+}
+
+@media (max-width: 720px) {
+  .blk-icons { grid-template-columns: 1fr; }
+  .blk-icon { max-width: 26rem; margin: 0 auto; }
+  .st-ph-art::before { width: 80%; }
+  .st-body .audience .photo::before { width: 54%; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .st-hero::before,
+  .js .st-hero::after,
+  .js .st-ph-art::before,
+  .js .st-ph-art::after { animation: none; }
+  .blk-mark > *,
+  .blk-art .blk-dot,
+  .js .blk-split-photo img { transition: none; }
+  .js .blk-icon:not(.is-in) .blk-mark .m1,
+  .js .blk-icon:not(.is-in) .blk-mark .m2,
+  .js .blk-icon:not(.is-in) .blk-mark .m3,
+  .js .blk-art:not(.is-in) .blk-dot.a,
+  .js .blk-art:not(.is-in) .blk-dot.b,
+  .js .blk-split-photo img { transform: none; opacity: 1; }
+}

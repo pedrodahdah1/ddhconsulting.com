@@ -23,10 +23,15 @@ Tokens live in `:root` in `assets/site.css`. Do not introduce a second accent.
 | On dark | `#F4F8F8` | Primary text on ink. |
 | Brass | `#8A3F12` | Primary button fill only. White label. |
 | Brass hover | `#73350E` | Primary button hover. |
+| Aqua | `#DCECEB` | Band tint: hero bands, the steps band, page heroes. |
+| Aqua deep | `#C3DEDD` | Tags and chips on an aqua band. |
+| Sand | `#F6F0E6` | Warm band tint that alternates with paper. |
+| Sand deep | `#E9DCC6` | Circles on aqua bands. |
+| Petrol light | `#2F7C82` / `#7FB3B6` | Circles on petrol and aqua bands, and the second color in the small marks. |
 | Danger | `#8B1E2D` | Form errors only. |
 | Good | `#0D5C3D` | Positive status text, such as a solid Health Check result. |
 
-Brass does not appear in headings, links, rules, or the logo. Petrol is the working color. Brass is the one action color, so the primary button is obvious on a cool page.
+Aqua, sand and the light petrols are band tints and shapes, not accents. They never carry a link or a button. Brass does not appear in headings, links, rules, or the logo. Petrol is the working color. Brass is the one action color, so the primary button is obvious on a cool page.
 
 Why these colors: healthcare guidance in the design references leans teal and blue (`#0077B6`, `#00A896`) and tells you to avoid aggressive red. Finance leans deep navy and teal (`#003366`, `#0F766E`) and a traditional, stable palette. Consulting leans a dark neutral with a clear professional accent. Ocean Depths, the calm professional theme in the theme set, uses deep water and teal. This palette takes the petrol from that overlap and puts it on a cool paper field, darker than a generic medical cyan, and it does not use the cream and terracotta pair the previous site used.
 
@@ -54,6 +59,17 @@ Why this pair: finance references allow a traditional serif for an established f
 
 Measure is about 40 to 44rem for long copy. Buttons and navigation stay in Source Sans 3.
 
+## Color blocks
+
+The pages are built from full-width bands of solid color: aqua, paper, sand, white and petrol. Next to each other, two bands always differ. Layer rules live in `assets/blocks.css`, loaded after `assets/studio.css`.
+
+- Solid circles sit behind photos and in the corners of bands. They are flat color with no outline or gradient, and they slide in once.
+- A photo can sit beside a solid petrol panel with white serif type, edge to edge.
+- Photos get a 28px radius. Some take an arch shape (round top, square-ish bottom).
+- Small flat marks (stacked sheets, overlapping circles, a pie, an arch) can head a row of four points. They use petrol, light petrol and ink only.
+- The header matches the aqua hero at the top of the page and turns solid petrol once you scroll, with white links and the brass button inside a light border.
+- Steps run down a vertical line with a dot for each step, next to an arch photo.
+
 ## Spacing
 
 8px base. Use the steps already in the CSS. Do not invent one-off padding.
@@ -73,9 +89,9 @@ Page width is 1120px. The build gallery may run to 1360px. Side padding is 24px,
 
 ## Buttons and links
 
-Primary button: brass `#8A3F12`, label `#FFFFFF`, 4px radius, min-height 48px (40px in the header). Hover `#73350E`. On a dark band, add a 2px `#F4F8F8` border so the button edge stays clear against ink.
+Primary button: brass `#8A3F12`, label `#FFFFFF`, pill shape (fully rounded), min-height 48px (40px in the header). Hover `#73350E`. On a dark band, add a 2px `#F4F8F8` border so the button edge stays clear against ink.
 
-Secondary button: transparent, ink label, line-strong border, 4px radius.
+Secondary button: transparent, ink label, line-strong border, pill shape.
 
 Ghost button: only on dark bands. Light border, light label.
 
