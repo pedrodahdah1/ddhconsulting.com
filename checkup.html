@@ -144,16 +144,16 @@
     <div id="gapList"></div>
     <div class="check-before">
       <h2>What you can check before spending anything</h2>
-      <p>Look at sample reports, or get a written assessment from a free Reporting Review.</p>
+      <p>Look at sample reports, or request a free contract-rate check.</p>
       <div class="cta-row">
         <a class="btn btn-outline" href="samples.html">See sample reports</a>
-        <a class="btn btn-primary" href="apply.html">Get a free Reporting Review</a>
+        <a class="btn btn-primary" href="diagnostic.html">Request your free contract-rate check</a>
       </div>
     </div>
     <div class="next-panel">
-      <h2>The Reporting Review</h2>
+      <h2>The free contract-rate check</h2>
       <p id="nextCopy"></p>
-      <a class="btn btn-primary" href="apply.html">Start a free Reporting Review</a>
+      <a class="btn btn-primary" href="diagnostic.html">Request your free contract-rate check</a>
       <p class="fine">Prefer to write first? Email <a href="mailto:contact@ddhbiconsulting.com">contact@ddhbiconsulting.com</a>.</p>
     </div>
     <div class="send-card" id="capture">
@@ -347,9 +347,9 @@ document.getElementById("backBtn").addEventListener("click", function () {
 });
 
 function tier(score) {
-  if (score >= 8) return { cls: "good", label: "Solid foundation", text: "The fundamentals are in place. A Reporting Review is the right next conversation if you want a written view of what to tighten.", next: "If you want to go further, ask for a Reporting Review. We look at the close, the cash, and the reports with you on a short call." };
-  if (score >= 5) return { cls: "warn", label: "Some gaps", text: "The basics are in place, and a few gaps are likely taking time every month. A Reporting Review puts those gaps in writing.", next: "The review is a short call. We say what to fix first, and give a rough sense of the effort." };
-  return { cls: "risk", label: "Reporting at risk", text: "Several core pieces are still manual. That is common where the operation has outgrown the workbook.", next: "A Reporting Review looks at the close, the cash, and the reports before any build. You can also stop here. This Health Check is yours." };
+  if (score >= 8) return { cls: "good", label: "Solid foundation", text: "The fundamentals are in place. A free contract-rate check is the right next step if you want to see how your published rates compare.", next: "If you want to go further, request a free contract-rate check. You send your NPI. We compare public payer rates, and you keep the page." };
+  if (score >= 5) return { cls: "warn", label: "Some gaps", text: "The basics are in place, and a few gaps are likely taking time every month. A free contract-rate check is a clear next step.", next: "Request a free contract-rate check. You send your NPI, and you keep the page." };
+  return { cls: "risk", label: "Reporting at risk", text: "Several core pieces are still manual. That is common where the operation has outgrown the workbook.", next: "Start with a free contract-rate check. You send your NPI and we use public payer rates. You can also stop here. This Health Check is yours." };
 }
 
 let result = null;
@@ -367,7 +367,7 @@ function showResults() {
   const list = document.getElementById("gapList");
   list.innerHTML = "";
   if (!gaps.length) {
-    list.innerHTML = '<p class="fine">Nothing on this list is open. If reporting still feels slow, the cause is often definitions or data quality. A Reporting Review is how we look at that.</p>';
+    list.innerHTML = '<p class="fine">Nothing on this list is open. If reporting still feels slow, the cause is often definitions or data quality. A free contract-rate check is where we start.</p>';
   } else {
     gaps.forEach(function (g) {
       const d = document.createElement("article");
@@ -466,8 +466,8 @@ document.getElementById("capSend").addEventListener("click", function () {
     "Hi " + firstName + ",\n\n" +
     "Thanks for completing the Reporting Health Check. Your score was " + result.score + "/10 (" + result.tier + ").\n\n" +
     "Gaps flagged:\n" + gapText + "\n\n" +
-    "The useful next step is a Reporting Review: a short call about the close, the cash, and the reports, then a written view of what is working and what to fix first. " +
-    "Request one at https://ddhbiconsulting.com/apply.html. We email you.\n\n" +
+    "The useful next step is a free contract-rate check. You send your NPI. We compare the rates payers publish for your organization with nearby practices on common codes, using public data only. You keep the page. " +
+    "Request one at https://ddhbiconsulting.com/diagnostic.html.\n\n" +
     "DDH Consulting\nhttps://ddhbiconsulting.com");
   fetch("https://formsubmit.co/ajax/contact@ddhbiconsulting.com", { method: "POST", body: fd })
     .then(function (r) {

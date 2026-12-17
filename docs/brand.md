@@ -99,7 +99,7 @@ Text link: petrol `#0B555B`, weight 500, underline. On ink, the link is `#F4F8F8
 
 Focus: 2px petrol outline, 3px offset. On ink, the outline is `#F4F8F8`.
 
-Do not fill a second button with brass on the same screen if it would compete with the main action. The Health Check header uses a quiet text link for that reason.
+One primary button site-wide: Free contract-rate check, linking to `/diagnostic.html`. On that page the same button links to `#request`. Calendly is a plain text link. The Reporting Health Check is linked from the footer only. Do not fill a second button with brass on the same screen if it would compete with that action.
 
 ## Voice
 
@@ -110,12 +110,11 @@ Write to you and your. Short sentences. Say what happens next.
 - No invented statistics, client names, or testimonials.
 - No employer names.
 - No About section. The site does not carry one.
-- Reply time is the same day. Write "We reply the same day."
 - HIPAA, when it has to be said: "HIPAA-eligible with a signed BAA and the correct configuration." Do not write "HIPAA compliant."
 - The headline stays "Fractional data lead for healthcare."
 - The service line stays "FP&A · Business Intelligence · AI & Automation".
 - Reconciliation and accounts receivable stay one of the five service areas.
-- Calls to action go to `/apply.html` and `/checkup.html`.
+- The one primary call to action is Free contract-rate check, at `/diagnostic.html`. Calendly is a plain text link. The Reporting Health Check is linked from the footer only.
 - Path A and Path B stay on the briefing page.
 
 Do not decorate a sentence. Do not stack a label above every heading. Motion lives in assets/studio.css and assets/studio.js: the home hero scene (app windows that tick off a close, with a cursor doing the work), headings that fill in as you scroll, staggered reveals of rows and cards, and small animated windows in each page hero. Motion shows the work being done, never decoration for its own sake. With prefers-reduced-motion, everything shows in its final state and nothing moves.
