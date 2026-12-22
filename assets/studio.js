@@ -6,26 +6,11 @@
   var vh = window.innerHeight;
   window.addEventListener("resize", function () { vh = window.innerHeight; }, { passive: true });
 
-  /* Mark the current page in the navigation. */
-  var here = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-links a").forEach(function (a) {
-    var target = (a.getAttribute("href") || "").split("/").pop();
-    if (target && target === here) a.setAttribute("aria-current", "page");
-  });
-
-  /* Header: hide while reading down, come back on the way up. */
+  /* Keep the sticky header on screen so the primary action stays reachable. */
   var header = document.querySelector(".site-header");
-  var menuBtn = document.querySelector(".menu-btn");
-  var lastY = window.scrollY;
   function headerTick() {
-    if (!header) return;
-    var y = window.scrollY;
-    var open = menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
-    if (!reduce && !open && y > 480 && y > lastY + 4) header.classList.add("is-hidden");
-    else if (y < lastY - 4 || y < 480 || open) header.classList.remove("is-hidden");
-    lastY = y;
+    if (header) header.classList.remove("is-hidden");
   }
-  if (header) header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); });
 
   /* Hero heading lines. */
   document.querySelectorAll(".st-lines").forEach(function (h) {
@@ -328,8 +313,9 @@
     html += '<div class="st-orbit-ring" style="--orbit:' + (speed || 80) + 's">';
     items.forEach(function (it, i) {
       var a = (i / items.length) * Math.PI * 2 - Math.PI / 2;
-      var x = 50 + Math.cos(a) * 38;
-      var y = 50 + Math.sin(a) * 39;
+      var inset = window.innerWidth <= 720 ? 30 : 38;
+      var x = 50 + Math.cos(a) * inset;
+      var y = 50 + Math.sin(a) * (inset + 1);
       html += '<div class="st-ow" style="--ox:' + x.toFixed(2) + "%;--oy:" + y.toFixed(2) + '%"><div><div class="st-win-body st-chip-win"><span class="st-ico">' +
         String(i + 1).padStart(2, "0") + "</span>" + it + "</div></div></div>";
     });

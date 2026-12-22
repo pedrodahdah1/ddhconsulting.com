@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Free contract-rate check | DDH Consulting</title>
 <meta name="description" content="We'll put your published in-network rates next to nearby practices on common codes. A free contract-rate check from your NPI. You keep the page.">
@@ -329,8 +329,8 @@
           </div>
           <div class="field">
             <label for="dx-npi">NPI *</label>
-            <input id="dx-npi" name="npi" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]{10}" minlength="10" maxlength="10" required aria-describedby="dx-npi-hint dx-npi-error">
-            <p class="field-hint" id="dx-npi-hint">Ten digits.</p>
+            <input id="dx-npi" name="npi" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]{10}" minlength="10" maxlength="16" required aria-describedby="dx-npi-hint dx-npi-error">
+            <p class="field-hint" id="dx-npi-hint">Use the 10-digit NPI, numbers only.</p>
             <p class="field-error" id="dx-npi-error" hidden></p>
           </div>
           <div class="field">
@@ -432,7 +432,29 @@
       if (input) input.removeAttribute("aria-invalid");
     }
   }
+  var npiInput = document.getElementById("dx-npi");
+  function digitsOnly(value) {
+    return String(value || "").replace(/\D+/g, "");
+  }
+  function hintNpi() {
+    if (!npiInput) return;
+    var digits = digitsOnly(npiInput.value);
+    npiInput.value = digits;
+    if (!digits) {
+      setField("dx-npi", "");
+      return;
+    }
+    if (digits.length !== 10) setField("dx-npi", "Enter a 10-digit NPI, numbers only.");
+    else setField("dx-npi", "");
+  }
+  if (npiInput) {
+    npiInput.addEventListener("blur", hintNpi);
+    npiInput.addEventListener("input", function () {
+      if (npiInput.getAttribute("aria-invalid") === "true") hintNpi();
+    });
+  }
   document.getElementById("dxForm").addEventListener("submit", function (e) {
+    if (npiInput) npiInput.value = digitsOnly(npiInput.value);
     e.preventDefault();
     var name = fieldValue("dx-name");
     var practice = fieldValue("dx-practice");

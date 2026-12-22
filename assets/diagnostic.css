@@ -499,6 +499,18 @@ body.page-diagnostic {
   display: none !important;
 }
 
+.page-diagnostic #request,
+.page-diagnostic #request h2,
+.page-diagnostic #dxForm,
+.page-diagnostic #dx-npi {
+  scroll-margin-top: 112px;
+}
+
+.page-diagnostic #dx-npi {
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .page-diagnostic .dx-reveal,
   .js .page-diagnostic .dx-kenburns,

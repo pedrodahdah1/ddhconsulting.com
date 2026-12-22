@@ -641,6 +641,8 @@ footer.site-footer .disclaimer {
   .menu-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     padding: 0 14px;
     border-radius: 4px;
@@ -658,8 +660,16 @@ footer.site-footer .disclaimer {
     padding: 8px 20px 18px;
   }
   .menu-panel[hidden] { display: none; }
-  .menu-panel a { padding: 12px 0; font-weight: 600; border-bottom: 1px solid var(--line); }
-  .menu-panel .btn { margin-top: 8px; width: 100%; }
+  .menu-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 0;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+  }
+  .menu-panel a[aria-current="page"] { color: var(--accent); }
+  .menu-panel .btn { margin-top: 8px; width: 100%; min-height: 48px; }
 }
 @media (min-width: 1181px) {
   .menu-btn, .menu-panel { display: none !important; }
