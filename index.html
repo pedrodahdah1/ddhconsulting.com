@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="assets/rebuild.css">
 <link rel="stylesheet" href="assets/studio.css">
 <link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/path.css">
 <script>document.documentElement.classList.add("js");</script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -495,9 +496,9 @@
 <section id="services">
   <div class="blk-split">
     <figure class="blk-split-photo" data-draw style="--pos: 72% 40%"><picture>
-      <source type="image/webp" srcset="assets/img/who-bi-600.webp 600w, assets/img/who-bi.webp 1200w" sizes="(min-width: 980px) 50vw, 100vw">
-      <!-- Source: AI-generated -->
-      <img src="assets/img/who-bi.jpg" width="1200" height="800" alt="Person at a desk with two monitors showing charts" loading="lazy" decoding="async">
+      <source type="image/webp" srcset="assets/img/who-bi-600.webp 600w, assets/img/who-bi.webp 1320w" sizes="(min-width: 980px) 50vw, 100vw">
+      <!-- Source: Pexels 6694878 (Pexels License, no attribution required), color graded -->
+      <img src="assets/img/who-bi.jpg" width="1320" height="880" alt="Hands marking up printed report pages next to a laptop on a wooden desk" loading="lazy" decoding="async">
     </picture></figure>
     <div class="blk-split-panel blk-petrol">
       <span class="blk-dot" style="--d: clamp(200px, 22vw, 340px); --x: auto; right: -9%; --y: auto; bottom: -16%; --c: var(--petrol-2)" aria-hidden="true"></span>
@@ -585,49 +586,66 @@
   </div>
 </section>
 
-<section class="st-section blk-aqua" id="how">
-  <div class="wrap blk-approach">
-    <div class="blk-art" data-draw aria-hidden="true">
-      <span class="blk-dot a"></span>
-      <span class="blk-dot b"></span>
-      <figure class="blk-arch" style="--pos: 62% 50%"><picture>
-        <source type="image/webp" srcset="assets/img/rate-check/report-1x.webp 1089w, assets/img/rate-check/report-2x.webp 2178w" sizes="(min-width: 980px) 40vw, 420px">
-        <img src="assets/img/rate-check/report-1x.jpg" width="1089" height="850" alt="" loading="lazy" decoding="async">
-      </picture></figure>
-    </div>
-    <div>
-    <div class="st-head">
+<section class="st-section blk-aqua dp-section" id="how">
+  <div class="wrap">
+    <div class="st-head st-head-center">
       <h2>Four steps. You decide at each one <em>whether to continue</em>.</h2>
       <p class="lede">Recovery terms are agreed in writing before any work starts.</p>
     </div>
-    <div class="st-steps">
-      <article class="st-step st-reveal" style="--i:0">
-        <span class="st-kicker">Step one</span>
+
+    <div class="dp-road" aria-hidden="true">
+      <svg class="dp-svg" viewBox="0 0 1200 280" focusable="false">
+        <defs>
+          <mask id="dp-reveal" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1240" height="320">
+            <path class="dp-mask-path" d="M0 226 C70 226 96 100 150 100 C250 100 350 196 450 196 C550 196 650 100 750 100 C850 100 950 196 1050 196 C1110 196 1140 96 1184 82" pathLength="1" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+          </mask>
+        </defs>
+        <path class="dp-lane" d="M0 226 C70 226 96 100 150 100 C250 100 350 196 450 196 C550 196 650 100 750 100 C850 100 950 196 1050 196 C1110 196 1140 96 1184 82" fill="none" stroke-width="30" stroke-linecap="round"/>
+        <path class="dp-dots" d="M0 226 C70 226 96 100 150 100 C250 100 350 196 450 196 C550 196 650 100 750 100 C850 100 950 196 1050 196 C1110 196 1140 96 1184 82" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 17" mask="url(#dp-reveal)"/>
+      </svg>
+      <span class="dp-dot dp-up dp-brass" style="--x: 12.5%; --y: 35.71%" data-at="0.11"><span>1</span></span>
+      <span class="dp-dot dp-down dp-petrol" style="--x: 37.5%; --y: 70%" data-at="0.37"><span>2</span></span>
+      <span class="dp-dot dp-up dp-brass" style="--x: 62.5%; --y: 35.71%" data-at="0.62"><span>3</span></span>
+      <span class="dp-dot dp-down dp-petrol" style="--x: 87.5%; --y: 70%" data-at="0.87"><span>4</span></span>
+      <span class="dp-end" style="--x: 98.67%; --y: 29.3%" data-at="0.99"><svg viewBox="0 0 24 24"><path d="M6 12.5 L10.2 16.5 L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="dp-label dp-up" style="--x: 12.5%; --y: 35.71%">Check</span>
+      <span class="dp-label dp-down" style="--x: 37.5%; --y: 70%">Compare</span>
+      <span class="dp-label dp-up" style="--x: 62.5%; --y: 35.71%">Review</span>
+      <span class="dp-label dp-down" style="--x: 87.5%; --y: 70%">Recover</span>
+    </div>
+
+    <ol class="dp-cards">
+      <li class="dp-card dp-brass" style="--i:0">
+        <span class="dp-num" aria-hidden="true">1</span>
+        <p class="dp-kicker">Step one</p>
         <h3>Free contract-rate check</h3>
         <p>Your NPI and public payer rates. One page you keep. No patient data.</p>
         <p class="tag">Public data only</p>
-      </article>
-      <article class="st-step st-reveal" style="--i:1">
-        <span class="st-kicker">Step two</span>
+        <a class="text-link" href="diagnostic.html">Request your free check</a>
+      </li>
+      <li class="dp-card dp-petrol" style="--i:1">
+        <span class="dp-num" aria-hidden="true">2</span>
+        <p class="dp-kicker">Step two</p>
         <h3>The check of totals paid per code</h3>
         <p>Optional. You share totals by code, still with no patient data, and we set what you were paid next to the published rates.</p>
         <p class="tag">Optional</p>
-      </article>
-      <article class="st-step st-reveal" style="--i:2">
-        <span class="st-kicker">Step three</span>
+      </li>
+      <li class="dp-card dp-brass" style="--i:2">
+        <span class="dp-num" aria-hidden="true">3</span>
+        <p class="dp-kicker">Step three</p>
         <h3>Reporting Review</h3>
         <p>A 30-minute call and a written assessment of where payments and reporting stand. You keep it.</p>
         <p class="tag">You keep it</p>
-      </article>
-      <article class="st-step st-reveal" style="--i:3">
-        <span class="st-kicker">Step four</span>
+      </li>
+      <li class="dp-card dp-petrol" style="--i:3">
+        <span class="dp-num" aria-hidden="true">4</span>
+        <p class="dp-kicker">Step four</p>
         <h3>Monthly monitoring, reporting and recovery</h3>
         <p>We set up the monitoring and Power BI view, then run it every month.</p>
         <p class="tag">Every month</p>
-      </article>
-    </div>
-    <p class="section-link st-reveal"><a class="text-link" href="how-it-works.html">The full process, and what we need from you</a></p>
-    </div>
+      </li>
+    </ol>
+    <p class="section-link st-reveal dp-more"><a class="text-link" href="how-it-works.html">The full process, and what we need from you</a></p>
   </div>
 </section>
 
@@ -639,36 +657,36 @@
     <div class="st-who" data-stagger>
       <a href="who-we-work-with.html#practices">
         <figure class="st-unmask"><picture>
-          <source type="image/webp" srcset="assets/img/who-practices-600.webp 600w, assets/img/who-practices.webp 1200w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
-          <!-- Source: AI-generated -->
-          <img src="assets/img/who-practices.jpg" width="1200" height="800" alt="Clinic front desk with waiting chairs by a window" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/img/who-practices-600.webp 600w, assets/img/who-practices.webp 1320w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
+          <!-- Source: Pexels 6129037 (Pexels License, no attribution required), color graded -->
+          <img src="assets/img/who-practices.jpg" width="1320" height="880" alt="Practice staff member at a front-office computer, handed a folder by a colleague" loading="lazy" decoding="async">
         </picture></figure>
         <h3>Medical practices and groups</h3>
         <p>Start with the free contract-rate check. We work alongside your biller and your CPA.</p>
       </a>
       <a href="who-we-work-with.html#specialty">
         <figure class="st-unmask"><picture>
-          <source type="image/webp" srcset="assets/img/who-specialty-600.webp 600w, assets/img/who-specialty.webp 1200w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
-          <!-- Source: Pexels 39824872 (Pexels License, no attribution required) -->
-          <img src="assets/img/who-specialty.jpg" width="1200" height="800" alt="Operating room with surgical lights over a draped table" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/img/who-specialty-600.webp 600w, assets/img/who-specialty.webp 1320w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
+          <!-- Source: Pexels 35914118 (Pexels License, no attribution required), color graded -->
+          <img src="assets/img/who-specialty.jpg" width="1320" height="880" alt="Surgical nurse in a patterned cap assisting during a procedure" loading="lazy" decoding="async">
         </picture></figure>
         <h3>Specialty practices and ASCs</h3>
         <p>Payers pay per case and per code, and short payments are easy to miss. We check each payment against your contracts and report it in Power BI.</p>
       </a>
       <a href="who-we-work-with.html#pharmacy">
         <figure class="st-unmask"><picture>
-          <source type="image/webp" srcset="assets/img/who-pharmacy-600.webp 600w, assets/img/who-pharmacy.webp 1200w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
-          <!-- Source: AI-generated -->
-          <img src="assets/img/who-pharmacy.jpg" width="1200" height="800" alt="Hands holding a medicine box in front of pharmacy shelves" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/img/who-pharmacy-600.webp 600w, assets/img/who-pharmacy.webp 1320w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
+          <!-- Source: Pexels 14797864 (Pexels License, no attribution required), color graded -->
+          <img src="assets/img/who-pharmacy.jpg" width="1320" height="880" alt="Pharmacist at a computer in front of stocked pharmacy shelves" loading="lazy" decoding="async">
         </picture></figure>
         <h3>Pharmacy groups</h3>
         <p>Start with the free contract-rate check. We work alongside your biller and your CPA.</p>
       </a>
       <a href="who-we-work-with.html#mso">
         <figure class="st-unmask"><picture>
-          <source type="image/webp" srcset="assets/img/who-mso-600.webp 600w, assets/img/who-mso.webp 1200w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
-          <!-- Source: Pexels 416320 (Pexels License, no attribution required) -->
-          <img src="assets/img/who-mso.jpg" width="1200" height="800" alt="Empty conference room with a meeting table and chairs" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/img/who-mso-600.webp 600w, assets/img/who-mso.webp 1320w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 46vw, 92vw">
+          <!-- Source: Pexels 5668503 (Pexels License, no attribution required), color graded -->
+          <img src="assets/img/who-mso.jpg" width="1320" height="880" alt="Leaders at a wooden table reviewing papers over coffee" loading="lazy" decoding="async">
         </picture></figure>
         <h3>MSOs and PE-backed groups</h3>
         <p>We monitor payer payments across every site, keep one list of open underpayments, and roll it up into one Power BI view.</p>
@@ -868,5 +886,6 @@
 </footer>
 <script src="assets/site.js"></script>
 <script src="assets/studio.js"></script>
+<script src="assets/path.js"></script>
 </body>
 </html>
