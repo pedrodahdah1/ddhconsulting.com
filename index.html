@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Payer payment monitoring and underpayment recovery for ASCs, MSOs and groups | DDH Consulting</title>
-<meta name="description" content="We check what payers pay against your contracts every month, report it in Power BI, and recover underpayments for ASCs, MSOs and multi-site groups. Start with a free contract-rate check.">
+<meta name="description" content="Payer payment monitoring and underpayment recovery for ASCs, MSOs and multi-site groups in Miami-Dade, Broward and Palm Beach. Reported in Power BI. Start with a free contract-rate check.">
 <meta property="og:title" content="Payer payment monitoring and underpayment recovery for ASCs, MSOs and groups | DDH Consulting">
-<meta property="og:description" content="We check what payers pay against your contracts every month, report it in Power BI, and recover underpayments for ASCs, MSOs and multi-site groups. Start with a free contract-rate check.">
+<meta property="og:description" content="Payer payment monitoring and underpayment recovery for ASCs, MSOs and multi-site groups in Miami-Dade, Broward and Palm Beach. Reported in Power BI. Start with a free contract-rate check.">
 <meta property="og:url" content="https://ddhbiconsulting.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ddhbiconsulting.com/social-card.png">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="DDH Consulting">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Payer payment monitoring and underpayment recovery for ASCs, MSOs and groups | DDH Consulting">
-<meta name="twitter:description" content="We check what payers pay against your contracts every month, report it in Power BI, and recover underpayments for ASCs, MSOs and multi-site groups. Start with a free contract-rate check.">
+<meta name="twitter:description" content="Payer payment monitoring and underpayment recovery for ASCs, MSOs and multi-site groups in Miami-Dade, Broward and Palm Beach. Reported in Power BI. Start with a free contract-rate check.">
 <meta name="twitter:image" content="https://ddhbiconsulting.com/social-card.png">
 <link rel="canonical" href="https://ddhbiconsulting.com/">
 <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
@@ -79,7 +79,11 @@
       "name": "DDH Consulting",
       "url": "https://ddhbiconsulting.com",
       "email": "contact@ddhbiconsulting.com",
-      "areaServed": "US",
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"},
+        {"@type": "AdministrativeArea", "name": "Broward County, FL"},
+        {"@type": "AdministrativeArea", "name": "Palm Beach County, FL"}
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Miami",
@@ -87,30 +91,36 @@
         "addressCountry": "US"
       },
       "serviceType": [
+        "Payer payment monitoring",
+        "Underpayment recovery",
+        "Reconciliation and accounts receivable",
+        "Power BI and reporting",
         "Data pipelines and data model",
         "FP&A and the monthly close",
-        "Power BI and reporting",
-        "Reconciliation and accounts receivable",
         "AI and automation"
-      ]
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "CFOs, VP Revenue Cycle leaders and administrators at ASCs, MSOs and multi-site physician groups"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How is this different from our CPA, a fractional CFO or a BI team?",
+          "name": "How is this different from our billing company?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your CPA files taxes and closes the books after the fact. A generic fractional CFO advises on strategy but doesn't work in your data or analytics. A BI team builds dashboards and usually doesn't run the close. We connect the systems, keep the model current, and run the close and the reporting every month."
+            "text": "Your biller works claims: submission, posting and denials. We compare what each payer paid with your contract rates, list every short payment with an owner, and work the follow-up with your biller. We don't replace your biller or your CPA."
           }
         },
         {
           "@type": "Question",
-          "name": "What do you need from us to start?",
+          "name": "Our clearinghouse already flags underpayments. Why check again?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Access, with your team, to exports from the EHR or practice management system, billing, the bank and accounting, and one person on your side who owns the numbers with us. We confirm the list on the Reporting Review call."
+            "text": "Clearinghouse reports show what was paid or denied. A short payment usually posts as paid, so it isn't flagged. We set each payment next to the rate in your contract and track the difference by payer, code and site in Power BI."
           }
         },
         {
@@ -123,10 +133,26 @@
         },
         {
           "@type": "Question",
+          "name": "Do you work on Medicare Advantage and government claims?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We monitor payments from every payer. How recovery is handled for Medicare Advantage, Medicare and Medicaid lines is agreed in writing before any work starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need from us to start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For the free contract-rate check, your name, organization, NPI and email. No patient data and no login to your systems. Later steps are listed on the How it works page."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How long until we see something?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You get the written assessment within 1 business day after the call. A setup usually takes a few weeks, and the first monthly reports come out of it before it ends."
+            "text": "You keep the free contract-rate check page. After the Reporting Review call, you get the written assessment within 1 business day. A setup usually takes a few weeks."
           }
         },
         {
@@ -226,7 +252,7 @@
 <section class="st-hero" id="top">
   <div class="wrap st-hero-copy">
     <h1 class="st-lines"><span class="st-line">Payer payments checked every month.</span> <span class="st-line">Underpayments found and <em>recovered</em>.</span></h1>
-    <p class="lede">For ASCs, MSOs and multi-site physician groups. We monitor what each payer pays against your contracts, report it in Power BI, and pursue what was underpaid, alongside your biller and your CPA.</p>
+    <p class="lede">For CFOs, VP Revenue Cycle leaders and administrators at ASCs, MSOs and multi-site physician groups in Miami-Dade, Broward and Palm Beach. We monitor what each payer pays against your contracts, report it in Power BI, and pursue what was underpaid, alongside your biller and your CPA.</p>
     <div class="cta-row">
       <a class="btn btn-primary st-go" href="diagnostic.html">Request your free contract-rate check</a>
       <a class="text-link" href="samples.html">See a sample monthly view</a>
@@ -238,7 +264,7 @@
     </ul>
   </div>
 
-  <div class="st-scene" role="img" aria-label="Exports from the EHR, billing, the bank and the general ledger flow into one model. A close checklist gets ticked off, the board pack is drawn, and a briefing email goes out.">
+  <div class="st-scene" role="img" aria-label="Exports from the EHR, billing remittances, the bank and the general ledger flow into one model. Payer payments are checked against contract rates, short pays are flagged, and the monthly Power BI view and briefing go out.">
     <div class="st-scene-inner" aria-hidden="true">
       <svg class="st-flow"></svg>
 
@@ -261,7 +287,7 @@
         </svg>
       </div>
 
-      <div class="st-pill"><span class="st-wave"><i></i><i></i><i></i><i></i><i></i></span>Close the month</div>
+      <div class="st-pill"><span class="st-wave"><i></i><i></i><i></i><i></i><i></i></span>Check payer payments</div>
 
       <div class="st-win st-w-ehr" data-win="ehr">
         <div class="st-win-body">
@@ -323,13 +349,13 @@
 
       <div class="st-win st-w-close" data-win="close">
         <div class="st-win-body">
-          <div class="st-bar-top"><span class="st-dots"><i></i><i></i><i></i></span><span class="st-title">Close checklist</span></div>
+          <div class="st-bar-top"><span class="st-dots"><i></i><i></i><i></i></span><span class="st-title">Payer payment check</span></div>
           <div class="st-win-in">
             <div class="st-check">
-              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Refresh the files</span></div>
-              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Match bank deposits</span></div>
-              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Explain the variance</span></div>
-              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Publish the board pack</span></div>
+              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Load remittances</span></div>
+              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Match to contract rates</span></div>
+              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Flag short pays</span></div>
+              <div class="st-ci"><span class="st-tick"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span><span>Update recovery status</span></div>
             </div>
           </div>
         </div>
@@ -337,7 +363,7 @@
 
       <div class="st-win st-w-pack" data-win="pack">
         <div class="st-win-body">
-          <div class="st-bar-top"><span class="st-dots"><i></i><i></i><i></i></span><span class="st-title">Board pack</span></div>
+          <div class="st-bar-top"><span class="st-dots"><i></i><i></i><i></i></span><span class="st-title">Monthly Power BI view</span></div>
           <div class="st-win-in" data-pack>
             <div class="st-pack-kpis">
               <div><span class="st-sk s3"></span><b></b></div>
@@ -390,30 +416,30 @@
 <section class="st-section blk-paper" id="problem">
   <div class="wrap">
     <div class="st-head st-head-center">
-      <h2>Most reporting problems start in the <em>same four places</em>.</h2>
-      <p class="lede">We see these in practices, surgery centers and pharmacy groups of every size. Count how many sound like your month.</p>
+      <h2>Where payer payments <em>slip through</em>.</h2>
+      <p class="lede">Short payments rarely show up as denials. They post as paid, so nobody is alerted. Count how many sound like your month.</p>
     </div>
     <div class="blk-icons">
       <article class="blk-icon st-reveal" style="--i:0">
         <svg class="blk-mark" viewBox="0 0 120 120" aria-hidden="true"><rect class="m1" x="14" y="52" width="66" height="50" rx="10" fill="#7FB3B6"/><rect class="m2" x="40" y="22" width="66" height="50" rx="10" fill="#0B555B"/><circle class="m3" cx="96" cy="94" r="12" fill="#0C2C30"/></svg>
         <span class="blk-eyebrow">01</span>
-        <h3>The same exports, by hand, every month</h3>
-        <p>Someone pulls files from the EHR, billing and the bank and pastes them into a spreadsheet. It takes days, and when that person is out, the report is late.</p>
-        <p class="st-see"><span>What you see</span> One spreadsheet only one person can update</p>
+        <h3>Payments that post as paid, but short</h3>
+        <p>A payer pays less than the contract rate, the claim closes, and no denial is issued. Without a check against the contract, the difference stays lost.</p>
+        <p class="st-see"><span>What you see</span> Closed claims that were paid below contract</p>
       </article>
       <article class="blk-icon st-reveal" style="--i:1">
         <svg class="blk-mark" viewBox="0 0 120 120" aria-hidden="true"><circle class="m1" cx="44" cy="62" r="34" fill="#0B555B"/><circle class="m2" cx="78" cy="58" r="34" fill="#7FB3B6" fill-opacity="0.9"/><rect class="m3" x="52" y="98" width="20" height="8" rx="4" fill="#0C2C30"/></svg>
         <span class="blk-eyebrow">02</span>
-        <h3>Numbers that disagree</h3>
-        <p>Billing shows one revenue figure and the general ledger shows another. The meeting starts with which number is right, and the decision waits.</p>
-        <p class="st-see"><span>What you see</span> Two versions of revenue in the same meeting</p>
+        <h3>Rates that differ from what was agreed</h3>
+        <p>Published in-network rates and your signed contract can differ by payer, plan and code. Few teams compare them on a schedule.</p>
+        <p class="st-see"><span>What you see</span> No side-by-side view of paid versus contract</p>
       </article>
       <article class="blk-icon st-reveal" style="--i:2">
         <svg class="blk-mark" viewBox="0 0 120 120" aria-hidden="true"><circle class="m1" cx="56" cy="62" r="42" fill="#7FB3B6"/><path class="m2" d="M56 62 L56 20 A42 42 0 1 1 14 62 Z" fill="#0B555B"/><circle class="m3" cx="100" cy="26" r="12" fill="#0C2C30"/></svg>
         <span class="blk-eyebrow">03</span>
-        <h3>A close that runs into the next month</h3>
-        <p>The month-end close drags into the third week. By the time the P&amp;L, the forecast and cash arrive, they describe a month you can no longer change.</p>
-        <p class="st-see"><span>What you see</span> Last month's P&amp;L lands mid-month</p>
+        <h3>Deadlines that pass quietly</h3>
+        <p>Payer contracts and plan rules set firm deadlines to dispute a short payment. Without a monthly check, older underpayments can fall out of reach before anyone notices.</p>
+        <p class="st-see"><span>What you see</span> Short pays discovered after the dispute window has closed</p>
       </article>
       <article class="blk-icon st-reveal" style="--i:3">
         <svg class="blk-mark" viewBox="0 0 120 120" aria-hidden="true"><path class="m1" d="M16 104 V60 a40 40 0 0 1 80 0 V104 Z" fill="#7FB3B6"/><circle class="m2" cx="56" cy="62" r="18" fill="#0B555B"/><circle class="m3" cx="104" cy="22" r="10" fill="#0C2C30"/></svg>
@@ -475,7 +501,7 @@
     </picture></figure>
     <div class="blk-split-panel blk-petrol">
       <span class="blk-dot" style="--d: clamp(200px, 22vw, 340px); --x: auto; right: -9%; --y: auto; bottom: -16%; --c: var(--petrol-2)" aria-hidden="true"></span>
-      <h2>Fractional Data &amp; Finance Lead: <em>what's included</em>.</h2>
+      <h2>The finance and data work behind the <em>monthly check</em>.</h2>
       <p class="lede">A fixed setup, then a monthly retainer.</p>
       <a class="text-link" href="services.html">More on each service</a>
     </div>
@@ -653,7 +679,7 @@
       <p>We work with them. We take the pipelines, the close and the monthly routine, and your team keeps building on a model that stays current.</p>
       <a class="text-link" href="who-we-work-with.html#bi-teams">Teams with a BI team</a>
     </div>
-    <p class="st-roles">We usually work with CFOs, COOs, CEOs and practice administrators.</p>
+    <p class="st-roles">We usually work with CFOs, VP Revenue Cycle leaders, COOs and administrators.</p>
   </div>
 </section>
 
@@ -713,17 +739,23 @@
     </div>
     <div class="st-faq">
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">How is this different from our CPA, a fractional CFO or a BI team?<span aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>Your CPA files taxes and closes the books after the fact. A generic fractional CFO advises on strategy but doesn't work in your data or analytics. A BI team builds dashboards and usually doesn't run the close. We connect the systems, keep the model current, and run the close and the reporting every month.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false">How is this different from our billing company?<span aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Your biller works claims: submission, posting and denials. We compare what each payer paid with your contract rates, list every short payment with an owner, and work the follow-up with your biller. We don't replace your biller or your CPA.</div></div>
       </div><div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">What do you need from us to start?<span aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>Access, with your team, to exports from the EHR or practice management system, billing, the bank and accounting, and one person on your side who owns the numbers with us. We confirm the list on the Reporting Review call.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false">Our clearinghouse already flags underpayments. Why check again?<span aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Clearinghouse reports show what was paid or denied. A short payment usually posts as paid, so it isn't flagged. We set each payment next to the rate in your contract and track the difference by payer, code and site in Power BI.</div></div>
       </div><div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Do we keep our current biller and systems?<span aria-hidden="true">+</span></button>
         <div class="faq-a"><div>Yes. We connect to the systems you already have, including your biller's reports.</div></div>
       </div><div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Do you work on Medicare Advantage and government claims?<span aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>We monitor payments from every payer. How recovery is handled for Medicare Advantage, Medicare and Medicaid lines is agreed in writing before any work starts.</div></div>
+      </div><div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What do you need from us to start?<span aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>For the free contract-rate check, your name, organization, NPI and email. No patient data and no login to your systems. Later steps are listed on the How it works page.</div></div>
+      </div><div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">How long until we see something?<span aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>You get the written assessment within 1 business day after the call. A setup usually takes a few weeks, and the first monthly reports come out of it before it ends.</div></div>
+        <div class="faq-a"><div>You keep the free contract-rate check page. After the Reporting Review call, you get the written assessment within 1 business day. A setup usually takes a few weeks.</div></div>
       </div><div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What does it cost?<span aria-hidden="true">+</span></button>
         <div class="faq-a"><div>The free contract-rate check costs nothing. If you go further, the scope and terms are agreed in writing before any work starts.</div></div>

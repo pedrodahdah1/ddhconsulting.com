@@ -115,6 +115,14 @@
             "@type": "Answer",
             "text": "We build the free contract-rate check from your NPI and from rates that are already public, then email it to you. For the check of totals paid per code we see the practice totals you send, and recovery files stay under the signed BAA. We do not sell your information."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same as what our clearinghouse reports?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Clearinghouse and billing reports show what was billed, denied or paid. They usually don't compare each paid line with the rate in your contract. The free contract-rate check compares the rates payers publish for your organization with nearby practices, and later steps compare what you were paid with your contract."
+          }
         }
       ]
     }
@@ -207,6 +215,7 @@
           <p class="dx-num">03</p>
           <h3 class="dx-settle">You keep the page</h3>
           <p>We'll send it to you, and it stays with you.</p>
+          <p>It shows where your published rates sit next to nearby practices on common codes. Published rates are a reference point, not proof of underpayment.</p>
         </li>
       </ol>
       <figure class="dx-report dx-reveal" style="--dx-delay: 120ms">
@@ -283,6 +292,10 @@
         <button class="faq-q" type="button" aria-expanded="false">Who sees our data?<span aria-hidden="true">+</span></button>
         <div class="faq-a"><div>We build the free contract-rate check from your NPI and from rates that are already public, then email it to you. For the check of totals paid per code we see the practice totals you send, and recovery files stay under the signed BAA. We do not sell your information.</div></div>
       </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Is this the same as what our clearinghouse reports?<span aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>No. Clearinghouse and billing reports show what was billed, denied or paid. They usually don't compare each paid line with the rate in your contract. The free contract-rate check compares the rates payers publish for your organization with nearby practices, and later steps compare what you were paid with your contract.</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -310,7 +323,7 @@
             <p class="field-error" id="dx-name-error" hidden></p>
           </div>
           <div class="field">
-            <label for="dx-practice">Practice name *</label>
+            <label for="dx-practice">Organization name *</label>
             <input id="dx-practice" name="practice" autocomplete="organization" required aria-describedby="dx-practice-error">
             <p class="field-error" id="dx-practice-error" hidden></p>
           </div>
@@ -335,7 +348,7 @@
       </form>
       <div class="form-success" id="dxDone" role="status">
         <h3 tabindex="-1">Thanks.</h3>
-        <p class="lede">Your request is in. We'll email you the page.</p>
+        <p class="lede">Your request is in. We'll email you the page. If you want to go further, the next optional step is the check of totals paid per code, still with no patient data.</p>
       </div>
     </div>
   </div>
