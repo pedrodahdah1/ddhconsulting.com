@@ -51,7 +51,9 @@ body:has(.st-hero, .st-page-hero) .site-header:not(.is-condensed) { background: 
 .site-header.is-condensed .nav-links a,
 .site-header.is-condensed .nav-links a[aria-current="page"],
 .site-header.is-condensed .header-book { color: var(--on-dark); }
+.site-header.is-condensed .brand[aria-current="page"] .brand-name { color: var(--on-dark); }
 .site-header.is-condensed .nav-links a::after { background: var(--on-dark); }
+.site-header.is-condensed .nav-links a[aria-current="page"] { font-weight: 600; }
 .site-header.is-condensed .header-book { border-bottom-color: rgba(244, 248, 248, 0.45); }
 .site-header.is-condensed .header-book:hover { color: var(--white); border-bottom-color: var(--white); }
 .site-header.is-condensed .brand svg rect { fill: var(--on-dark); }
