@@ -1,0 +1,34 @@
+# DDH Consulting
+
+> DDH Consulting is a Miami, Florida healthcare finance and data practice. We monitor what each payer pays against your contracts every month, report it in Power BI, and pursue underpayments, working alongside your biller and your CPA. We work with CFOs, VP Revenue Cycle leaders and administrators at ASCs, MSOs and multi-site physician groups in Miami-Dade, Broward and Palm Beach, and with practices and pharmacy groups.
+
+DDH Consulting builds in the client's own Microsoft environment. The client owns the model, the reports and the run book. DDH does not replace the biller or the CPA and does not sell or share client data.
+
+How an engagement starts:
+- Step one: free contract-rate check. Your NPI and the in-network rates payers publish. One page you keep. Public data only, no patient data.
+- Step two: the check of totals paid per code. Optional. You share totals by code, still with no patient data, and we set what you were paid next to the published rates.
+- Step three: Reporting Review. A 30-minute call and a written assessment of where payments and reporting stand. You keep it.
+- Step four: monthly monitoring, reporting and recovery. We set up the monitoring and the Power BI view, then run it every month. Recovery terms are agreed in writing before any work starts.
+
+What runs every month: payer payments monitored against contract rates; underpayments and denials listed with an owner and worked with your biller; Power BI reporting of collections, payer mix, open underpayments and recovery status by site and by payer; a short monthly briefing.
+
+Data: we build inside your Microsoft tenant and work with aggregated numbers by default. Patient-level data is used only with a signed BAA, a clear need and an eligible service. Our setup is HIPAA-eligible with a signed BAA and the correct configuration. Recovery work is done under a signed BAA.
+
+Delivery stack: Power BI, Power Automate, Copilot Studio, Fabric, SQL/Azure. Finance data sources: Excel and, when they fit, QuickBooks or NetSuite.
+
+Contact: contact@ddhbiconsulting.com. Location: Miami, FL.
+
+## Main pages
+
+- [Home](https://ddhbiconsulting.com/): payer payment monitoring and underpayment recovery for ASCs, MSOs and multi-site groups, reported in Power BI.
+- [Services](https://ddhbiconsulting.com/services.html): payer payment monitoring and underpayment follow-up within reconciliation and accounts receivable, plus Power BI reporting, data pipelines, the monthly close and automation.
+- [How it works](https://ddhbiconsulting.com/how-it-works.html): the free contract-rate check, setup, the monthly retainer, what we need from you and how we handle data.
+- [Who we work with](https://ddhbiconsulting.com/who-we-work-with.html): ASCs and specialty groups, MSOs and multi-site groups, medical practices and groups, pharmacy groups, and teams that already have a BI team.
+- [Samples](https://ddhbiconsulting.com/samples.html): sample deliverables, including the data model, monthly routine, Power BI board pack and written assessment.
+- [Reporting Review request](https://ddhbiconsulting.com/apply.html): request the free Reporting Review, step three.
+
+## Optional
+
+- [Scheduled AI briefing](https://ddhbiconsulting.com/briefing.html): on a schedule you set, a job reads your Power BI model and drafts a short email from your Outlook, in your environment.
+- [Privacy](https://ddhbiconsulting.com/privacy.html): what the forms collect and how the site uses analytics.
+- [LinkedIn company page](https://www.linkedin.com/company/ddhconsulting/)
