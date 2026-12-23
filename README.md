@@ -18,5 +18,5 @@ The who-we-work-with cards and the How it works band. None of these pictures is 
 - `who-specialty`: Pexels 35914118. Pexels License, no attribution required.
 - `who-pharmacy`: Pexels 14797864. Pexels License, no attribution required. Store logo and name badge retouched out.
 - `who-mso`: Pexels 5668503. Pexels License, no attribution required.
-- `who-bi`: Pexels 6694878. Pexels License, no attribution required. Software logo on a printed page retouched out.
+- `who-bi`: Pexels 15096572. Pexels License, no attribution required. Small brand mark on the screen bezel retouched out.
 - `how-it-works-band`: Pexels 8439750. Pexels License, no attribution required.
