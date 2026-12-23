@@ -12,9 +12,11 @@ The site presents DDH as a fractional data lead for healthcare operators. Fees a
 
 ## Photographs
 
-The who-we-work-with cards and the How it works band. None of these pictures is a client.
+The who-we-work-with cards and the How it works band. None of these pictures is a client. The five card photos share one color grade (soft warm tone, lifted shadows, light grain) so they read as one set.
 
-- `who-practices`, `who-pharmacy`, `who-bi`: AI-generated.
-- `who-specialty`: Pexels 39824872. Pexels License, no attribution required.
-- `who-mso`: Pexels 416320. Pexels License, no attribution required.
+- `who-practices`: Pexels 6129037. Pexels License, no attribution required.
+- `who-specialty`: Pexels 35914118. Pexels License, no attribution required.
+- `who-pharmacy`: Pexels 14797864. Pexels License, no attribution required. Store logo and name badge retouched out.
+- `who-mso`: Pexels 5668503. Pexels License, no attribution required.
+- `who-bi`: Pexels 6694878. Pexels License, no attribution required. Software logo on a printed page retouched out.
 - `how-it-works-band`: Pexels 8439750. Pexels License, no attribution required.
