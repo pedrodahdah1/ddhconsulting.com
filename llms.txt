@@ -7,7 +7,7 @@ DDH Consulting builds in the client's own Microsoft environment. The client owns
 How an engagement starts:
 - Step one: free contract-rate check. Your NPI and the in-network rates payers publish. One page you keep. Public data only, no patient data.
 - Step two: the check of totals paid per code. Optional. You share totals by code, still with no patient data, and we set what you were paid next to the published rates.
-- Step three: Reporting Review. A 30-minute call and a written assessment of where payments and reporting stand. You keep it.
+- Step three: review call. A 30-minute call and a written assessment of where payments and reporting stand. You keep it.
 - Step four: monthly monitoring, reporting and recovery. We set up the monitoring and the Power BI view, then run it every month. Recovery terms are agreed in writing before any work starts.
 
 What runs every month: payer payments monitored against contract rates; underpayments and denials listed with an owner and worked with your biller; Power BI reporting of collections, payer mix, open underpayments and recovery status by site and by payer; a short monthly briefing.
@@ -25,7 +25,6 @@ Contact: contact@ddhbiconsulting.com. Location: Miami, FL.
 - [How it works](https://ddhbiconsulting.com/how-it-works.html): the free contract-rate check, setup, the monthly retainer, what we need from you and how we handle data.
 - [Who we work with](https://ddhbiconsulting.com/who-we-work-with.html): ASCs and specialty groups, MSOs and multi-site groups, medical practices and groups, pharmacy groups, and teams that already have a BI team.
 - [Samples](https://ddhbiconsulting.com/samples.html): sample deliverables, including the data model, monthly routine, Power BI board pack and written assessment.
-- [Reporting Review request](https://ddhbiconsulting.com/apply.html): request the free Reporting Review, step three.
 
 ## Optional
 

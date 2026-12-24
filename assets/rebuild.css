@@ -763,3 +763,11 @@ footer.site-footer .disclaimer {
   .mail-table td:last-child { align-items: start; }
   .mail-table td:last-child .col-val { flex: 1; text-align: right; }
 }
+
+/* Sample contract-rate check page */
+.rate-sample .recon { max-width: none; }
+.rate-sample .rs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rate-sample table { min-width: 30rem; }
+.rate-sample .rs-desc { display: block; font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0; text-transform: none; }
+.rate-sample td { white-space: nowrap; }
+.rate-sample .rs-note { font-size: 13px; color: var(--muted); margin: 12px 0 8px; }
