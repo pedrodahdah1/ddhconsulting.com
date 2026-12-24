@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
 <title>Free contract-rate check | DDH Consulting</title>
 <meta name="description" content="We'll put your published in-network rates next to nearby practices on common codes. A free contract-rate check from your NPI. You keep the page.">
 <meta property="og:title" content="Free contract-rate check | DDH Consulting">
@@ -214,16 +213,35 @@
         <li class="dx-reveal" style="--dx-delay: 200ms">
           <p class="dx-num">03</p>
           <h3 class="dx-settle">You keep the page</h3>
-          <p>We'll send it to you, and it stays with you.</p>
+          <p>We email it to you, and it stays with you. A sample is below.</p>
           <p>It shows where your published rates sit next to nearby practices on common codes. Published rates are a reference point, not proof of underpayment.</p>
         </li>
       </ol>
-      <figure class="dx-report dx-reveal" style="--dx-delay: 120ms">
-        <picture>
-          <source type="image/webp" srcset="assets/img/rate-check/report-1x.webp 1089w, assets/img/rate-check/report-2x.webp 2178w" sizes="(min-width: 980px) 42vw, 92vw">
-          <img class="dx-unmask" src="assets/img/rate-check/report-1x.jpg" srcset="assets/img/rate-check/report-1x.jpg 1089w, assets/img/rate-check/report-2x.jpg 2178w" sizes="(min-width: 980px) 42vw, 92vw" width="1089" height="850" alt="Laptop open on a desk, with the screen out of focus." loading="lazy" decoding="async">
-        </picture>
-      </figure>
+      <div class="dx-reveal" style="--dx-delay: 120ms">
+  <figure class="recon-figure rate-sample">
+    <div class="recon">
+      <div class="recon-head">
+        <p class="recon-title">Contract-rate check</p>
+        <p class="label">Sample page</p>
+      </div>
+      <div class="rs-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Code</th><th scope="col">Payer</th><th scope="col" class="num">Your rate</th><th scope="col" class="num">Nearby middle</th><th scope="col">Where you sit</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">45378<span class="rs-desc">Colonoscopy</span></th><td>Aetna</td><td class="num">612</td><td class="num">704</td><td><span class="pill">Lower</span></td></tr>
+          <tr><th scope="row">66984<span class="rs-desc">Cataract surgery</span></th><td>Florida Blue</td><td class="num">1,185</td><td class="num">1,160</td><td><span class="pill open">In line</span></td></tr>
+          <tr><th scope="row">29881<span class="rs-desc">Knee arthroscopy</span></th><td>Cigna</td><td class="num">1,402</td><td class="num">1,690</td><td><span class="pill">Lower</span></td></tr>
+          <tr><th scope="row">64483<span class="rs-desc">Epidural injection</span></th><td>UnitedHealthcare</td><td class="num">486</td><td class="num">471</td><td><span class="pill open">In line</span></td></tr>
+          <tr><th scope="row">43239<span class="rs-desc">Upper GI endoscopy</span></th><td>Florida Blue</td><td class="num">498</td><td class="num">566</td><td><span class="pill">Lower</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="rs-note">Published in-network rates are a reference point, not proof of underpayment. The check of totals paid per code shows what you were actually paid.</p>
+    </div>
+  </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -330,7 +348,7 @@
           <div class="field">
             <label for="dx-npi">NPI *</label>
             <input id="dx-npi" name="npi" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]{10}" minlength="10" maxlength="16" required aria-describedby="dx-npi-hint dx-npi-error">
-            <p class="field-hint" id="dx-npi-hint">Use the 10-digit NPI, numbers only.</p>
+            <p class="field-hint" id="dx-npi-hint">Use the 10-digit NPI, numbers only. Your group NPI or any one of your physicians works. Not sure? Look it up in the <a href="https://npiregistry.cms.hhs.gov/" target="_blank" rel="noopener">NPPES NPI Registry</a>.</p>
             <p class="field-error" id="dx-npi-error" hidden></p>
           </div>
           <div class="field">
