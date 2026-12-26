@@ -765,7 +765,18 @@ footer.site-footer .disclaimer {
 }
 
 /* Sample contract-rate check page */
-.rate-sample .recon { max-width: none; }
+.st-split > *,
+.st-reveal,
+.dx-reveal:has(.rate-sample),
+.rate-sample,
+.rate-sample .recon,
+.rate-sample .rs-scroll {
+  min-width: 0;
+}
+.rate-sample,
+.rate-sample .recon {
+  max-width: 100%;
+}
 .rate-sample .rs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .rate-sample table { min-width: 30rem; }
 .rate-sample .rs-desc { display: block; font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0; text-transform: none; }
@@ -776,10 +787,53 @@ footer.site-footer .disclaimer {
 .rate-sample td:last-child { white-space: nowrap; }
 .rate-sample thead th.num { font-size: 10px; color: var(--muted); }
 @media (max-width: 640px) {
-  .rate-sample table { min-width: 0; }
-  .rate-sample th, .rate-sample td { font-size: 0.85rem; padding-right: 8px; }
-  .rate-sample .num { padding-left: 4px; padding-right: 10px; font-size: 12px; }
-  .rate-sample thead th, .rate-sample thead th.num { font-size: 9px; letter-spacing: 0.08em; }
-  .rate-sample .pill { font-size: 9px; padding: 2px 6px; letter-spacing: 0.06em; }
+  .rate-sample table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .rate-sample th,
+  .rate-sample td {
+    font-size: 0.75rem;
+    padding: 7px 4px 7px 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+  }
+  .rate-sample thead th:nth-child(1),
+  .rate-sample tbody th { width: 22%; }
+  .rate-sample th:nth-child(2),
+  .rate-sample td:nth-child(2) { width: 30%; }
+  .rate-sample th:nth-child(3),
+  .rate-sample td:nth-child(3) { width: 15%; }
+  .rate-sample th:nth-child(4),
+  .rate-sample td:nth-child(4) { width: 16%; }
+  .rate-sample th:nth-child(5),
+  .rate-sample td:nth-child(5) { width: 17%; }
+  .rate-sample .num {
+    padding-left: 2px;
+    padding-right: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .rate-sample thead th,
+  .rate-sample thead th.num {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .rate-sample .pill {
+    font-size: 8px;
+    padding: 2px 5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .rate-sample .rs-desc { font-size: 10px; line-height: 1.25; }
+  .rate-sample td:last-child { white-space: nowrap; }
 }
 .rate-sample .rs-note { font-size: 13px; color: var(--muted); margin: 12px 0 8px; }
