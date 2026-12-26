@@ -25,6 +25,7 @@ Contact: contact@ddhbiconsulting.com. Location: Miami, FL.
 - [How it works](https://ddhbiconsulting.com/how-it-works.html): the free contract-rate check, setup, the monthly retainer, what we need from you and how we handle data.
 - [Who we work with](https://ddhbiconsulting.com/who-we-work-with.html): ASCs and specialty groups, MSOs and multi-site groups, medical practices and groups, pharmacy groups, and teams that already have a BI team.
 - [Samples](https://ddhbiconsulting.com/samples.html): sample deliverables, including the data model, monthly routine, Power BI board pack and written assessment.
+- [Free contract-rate check](https://ddhbiconsulting.com/diagnostic.html): request the free contract-rate check from your NPI and the in-network rates payers publish. One page you keep. Public data only, no patient data.
 
 ## Optional
 
